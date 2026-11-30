@@ -2290,7 +2290,7 @@
 .idc.idc-oro::after{background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);background-size:250% 100%;animation:idcOro 3.2s linear infinite}@keyframes idcOro{from{background-position:150% 0}to{background-position:-100% 0}}
 .idc.idc-oro .idc-top{color:#5a3d00}.idc.idc-oro :is(b,.idc-info b,.idc-nota b){color:#2b1d00!important}.idc.idc-oro :is(small,.idc-pie,.idc-pie *,.idc-stats span){color:#5a3d00!important}
 .idc.idc-oro .idc-stats div{background:rgba(255,255,255,.28)!important;border-color:rgba(120,80,0,.25)!important}
-.idc-top>span{display:inline-flex;align-items:center;gap:6px}.idc-copa svg{width:16px;height:16px;display:block;animation:copaSalta 1.4s ease-in-out infinite;transform-origin:50% 90%}.idc.idc-oro>*{position:relative;z-index:1}.idc.idc-oro,.idc.idc-oro *{color:#2b1d00}.idc.idc-oro .idc-top,.idc.idc-oro .idc-top *{color:#4a3200!important}.idc.idc-oro .idc-nota svg path{fill:#fff!important;stroke:#8a6210;stroke-width:1}.idc.idc-oro .idc-stats small,.idc.idc-oro .idc-pie,.idc.idc-oro .idc-pie *{color:#4a3200!important;opacity:1!important}.idc.idc-oro b{opacity:1!important}</style>
+.idc-top>span{display:inline-flex;align-items:center;gap:6px}.idc-copa svg{width:16px;height:16px;display:block;animation:copaSalta 1.4s ease-in-out infinite;transform-origin:50% 90%}.idc.idc-oro>*{position:relative;z-index:1}.idc.idc-oro,.idc.idc-oro *{color:#2b1d00}.idc.idc-oro .idc-top,.idc.idc-oro .idc-top *{color:#4a3200!important}.idc.idc-oro .idc-nota svg path{fill:#fff!important;stroke:#8a6210;stroke-width:1}.idc.idc-oro .idc-stats small,.idc.idc-oro .idc-pie,.idc.idc-oro .idc-pie *{color:#4a3200!important;opacity:1!important}.idc.idc-oro b{opacity:1!important}.tm-btn{background:linear-gradient(135deg,#ffe27a,#f5b400)!important;border-color:#e0a800!important;color:#3d2a00!important;font-weight:700;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(245,180,0,.35)}.tm-anunciado{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:#5a3d00;background:#fff3c4;border:1px solid #f5d77a;border-radius:12px;padding:8px 12px}</style>
 <script>
   // ===== VISTA PREVIA: copia de tus proyectos reales (6 oct 2026). NO está conectada a Supabase:
   // nada de lo que hagas aquí se guarda ni afecta a la página real.
@@ -3199,13 +3199,19 @@
 
   // ===== Mi ID card: tarjeta personal al centro con el fondo desenfocado =====
   // Trabajador del mes anterior: su ID card sale dorada los primeros 7 días del mes (hora de Lima)
+  // Trabajador del mes: su ID card sale dorada 7 días desde que la Team Líder lo anuncia
+  const ANUNCIOS = {}; // { "2026-11": { nombre, anunciado_at } }
+  async function cargarAnuncios() {
+    if (!window.sb) return;
+    const { data } = await sb.from("trabajador_mes").select("mes, nombre, total, anunciado_at").order("mes", { ascending: false }).limit(12);
+    (data || []).forEach((r) => { ANUNCIOS[r.mes] = r; });
+  }
   async function ganadorMesAnterior() {
-    const hoy = new Date().toLocaleDateString("en-CA", { timeZone: "America/Lima" }), dia = +hoy.slice(8, 10);
-    if (dia > 7 && !/idoro/.test(location.search)) return null;
-    const d = new Date(+hoy.slice(0, 4), +hoy.slice(5, 7) - 2, 1), prev = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-    if (window.sb && MANUAL_LISTO[prev] !== true) { try { await cargarManual(prev); } catch (e) {} }
-    const g = trabajadorMes(EVALUADOS.map((n) => puntaje(n, prev))).g;
-    return g ? { n: g.n, mes: prev } : null;
+    if (!window.sb) { if (!/idoro/.test(location.search)) return null; const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); const prev = d.toISOString().slice(0, 7); const g = trabajadorMes(EVALUADOS.map((n) => puntaje(n, prev))).g; return g ? { n: g.n, mes: prev } : null; }
+    await cargarAnuncios().catch(() => {});
+    const r = Object.values(ANUNCIOS).sort((a, b) => b.anunciado_at.localeCompare(a.anunciado_at))[0];
+    if (!r || Date.now() - new Date(r.anunciado_at).getTime() > 7 * 864e5) return null;
+    return { n: r.nombre, mes: r.mes };
   }
   async function abrirIdCard() {
     const gan = SOLICITANTES[yo] ? null : await ganadorMesAnterior().catch(() => null), oro = gan && gan.n === yo;
@@ -4886,6 +4892,7 @@
   const VEN_TABLA = ["Carlos"]; // además de la Team Líder, ven la vista de tabla del Dashboard
   function pintarDash() {
     if (window.sb && !MANUAL_LISTO[mesDash]) cargarManual(mesDash);
+    if (window.sb && !pintarDash._an) { pintarDash._an = true; cargarAnuncios().then(() => { if (pagina === "dashboard") pintarDash(); }).catch(() => {}); }
     const cont = document.getElementById("vistaDash"), jefa = yo === JEFA, verTabla = jefa || VEN_TABLA.includes(yo);
     const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Setiembre", "Octubre", "Noviembre", "Diciembre"];
     const hoyMes = new Date().toISOString().slice(0, 7);
@@ -4934,7 +4941,7 @@
       ${gestionProyectos()}
       </section>
       <div class="mis-cab dash-cab"><div><h2>Dashboard</h2><p>Rendimiento del equipo de marketing | escala de 0 a 20 puntos.</p></div>
-        <div class="dash-acc">${verTabla ? `<button class="cal-btn" id="dashVista">${vistaTabla ? `<span class="mas-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg></span>Vista gráfica` : `<span class="mas-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></span>Vista detallada`}</button>` : ""}
+        <div class="dash-acc">${jefa && mesDash < hoyMes ? (ANUNCIOS[mesDash] ? `<span class="tm-anunciado"><span class="dt-copa">${ic("trofeo")}</span>${esc(ANUNCIOS[mesDash].nombre)} | anunciado el ${new Date(ANUNCIOS[mesDash].anunciado_at).toLocaleDateString("es-PE", { day: "numeric", month: "short", timeZone: "America/Lima" })}</span>` : `<button class="cal-btn tm-btn" id="dashAnunciar"><span class="dt-copa">${ic("trofeo")}</span>Anunciar Trabajador del mes</button>`) : ""}${verTabla ? `<button class="cal-btn" id="dashVista">${vistaTabla ? `<span class="mas-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg></span>Vista gráfica` : `<span class="mas-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></span>Vista detallada`}</button>` : ""}
           <div class="dash-desc"><button class="cal-btn" id="dashDesc"><span class="desc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="desc-toque"><g class="desc-flecha"><path d="M12 5v10M7.5 10.5 12 15l4.5-4.5"/></g></g><path class="desc-suelo" d="M5 20h14"/></svg></span>Descargar</button><div class="dash-menu" hidden><button data-d="pdf">PDF (para imprimir o enviar)</button><button data-d="csv">Excel (.csv)</button></div></div>
           <label class="tk-mes"><select id="dashMes" title="Mes evaluado">${meses.map((m) => `<option value="${m}" ${m === mesDash ? "selected" : ""}>${nomMes(m)}${m === hoyMes ? " (este mes)" : ""}</option>`).join("")}</select></label></div></div>
       ${vistaTabla && verTabla ? `
@@ -4972,6 +4979,15 @@
     cont.querySelectorAll(".gp-proy").forEach((b) => (b.onclick = () => { b.classList.toggle("abierto"); b.nextElementSibling.hidden = !b.classList.contains("abierto"); }));
     cont.querySelectorAll(".gp-abrir").forEach((b) => (b.onclick = () => abrirProyecto(+b.dataset.id, true)));
     cont.querySelector("#dashMes").onchange = (e) => { mesDash = e.target.value; pintarDash(); };
+    cont.querySelector("#dashAnunciar")?.addEventListener("click", async () => {
+      const g = trabajadorMes(res).g;
+      if (!g) { avisar("Nadie cumple el mínimo de 75 % este mes: no hay a quién anunciar"); return; }
+      if (window.sb && MANUAL_LISTO[mesDash] !== true) { avisar("Aún cargan las tardanzas y la vestimenta del mes. Espera un momento y vuelve a intentar."); return; }
+      if (!confirm(`¿Anunciar a ${g.n} como Trabajador del mes de ${nomMes(mesDash)}?\n\nTotal: ${g.tot.toFixed(1)} de 100 | ${g.hechos} ${g.hechos === 1 ? "trabajo" : "trabajos"} a tiempo.\n\nAntes de anunciar, revisa que las tardanzas y la vestimenta del mes estén completas. Su ID card saldrá dorada por 7 días.`)) return;
+      if (window.sb) { const { error } = await sb.from("trabajador_mes").upsert({ mes: mesDash, perfil: ID_DE[g.n] || null, nombre: g.n, total: Math.round(g.tot * 10) / 10, anunciado_at: new Date().toISOString(), anunciado_por: ID_DE[yo] || null }); if (error) { avisar("No se pudo anunciar. Inténtalo de nuevo."); console.error(error); return; } }
+      ANUNCIOS[mesDash] = { mes: mesDash, nombre: g.n, anunciado_at: new Date().toISOString() };
+      avisar(`🏆 ${g.n} es el Trabajador del mes de ${nomMes(mesDash)}`); pintarDash();
+    });
     cont.querySelector("#dashVista")?.addEventListener("click", () => { vistaTabla = !vistaTabla; pintarDash(); });
     const menuD = cont.querySelector(".dash-menu");
     cont.querySelector("#dashDesc").onclick = (e) => { e.stopPropagation(); menuD.hidden = !menuD.hidden; };
