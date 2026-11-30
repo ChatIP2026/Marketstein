@@ -4754,6 +4754,18 @@
   const ejemploManual = WEB_REAL ? {} : { Ariana: { tardanzas: 0, vestimenta: 18 }, Carlos: { tardanzas: 1, vestimenta: 20 }, Pierina: { tardanzas: 2, vestimenta: 19 }, Hilary: { tardanzas: 0, vestimenta: 20 } };
   let mesDash = new Date().toISOString().slice(0, 7), vistaTabla = false;
   const r2 = (n) => Math.round(n * 100) / 100;
+  // Trabajador del mes: calidad 50 % (proyectos 25 + tickets 25), volumen bien hecho 30 %, puntualidad 10 %, vestimenta 10 %.
+  // Para ganar: 75 % o más en proyectos y en tickets. El puntaje de cada criterio (0 a 20) no cambia.
+  function trabajadorMes(res) {
+      const fil = res.map((r) => { const hechos = r.raw.hechas + r.raw.aTiempo, asig = r.raw.tareas + r.raw.tks;
+        const pp = r.raw.tareas ? r.raw.hechas / r.raw.tareas : 1, pt = r.raw.tks ? r.raw.aTiempo / r.raw.tks : 1;
+        return { n: r.n, hechos, asig, pp, pt, punt: r.v.punt / 20, vest: r.v.vest / 20, final: r.final, ok: pp >= 0.75 && pt >= 0.75 }; });
+      const mx = Math.max(1, ...fil.map((f) => f.hechos));
+      fil.forEach((f) => { f.c = { proy: f.pp * 25, tick: f.pt * 25, vol: (f.hechos / mx) * 30, punt: f.punt * 10, vest: f.vest * 10 }; f.tot = Object.values(f.c).reduce((a, b) => a + b, 0); });
+      fil.sort((a, b) => (b.ok - a.ok) || b.tot - a.tot);
+      const g = fil.find((f) => f.ok);
+      return { fil, g };
+  }
   function puntaje(n, mes) {
     const enMes = (f) => (f || new Date().toISOString()).slice(0, 7) === mes;
     const tareas = [...mapaT.values()].filter((t) => esDe(t, n) && mapaP.has(t.proyecto_id) && enMes(mapaP.get(t.proyecto_id).fecha_limite));
@@ -4887,17 +4899,10 @@
           <text x="${gx + (gw - 2) / 2}" y="${BH - 8}" class="dg-t" text-anchor="middle">Sem ${k + 1}</text></g>`; }).join("");
     const defs = `<defs><pattern id="rayas" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/></pattern>${SERIES_B.map(([k, , c]) => `<linearGradient id="bg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity=".12"/></linearGradient>`).join("")}</defs>`;
     const previaTM = (() => {
-      if (!/previa/.test(location.search)) return "";
-      const fil = res.map((r) => { const hechos = r.raw.hechas + r.raw.aTiempo, asig = r.raw.tareas + r.raw.tks;
-        const pp = r.raw.tareas ? r.raw.hechas / r.raw.tareas : 1, pt = r.raw.tks ? r.raw.aTiempo / r.raw.tks : 1;
-        return { n: r.n, hechos, asig, pp, pt, punt: r.v.punt / 20, vest: r.v.vest / 20, final: r.final, ok: pp >= 0.75 && pt >= 0.75 }; });
-      const mx = Math.max(1, ...fil.map((f) => f.hechos));
-      fil.forEach((f) => { f.c = { proy: f.pp * 25, tick: f.pt * 25, vol: (f.hechos / mx) * 30, punt: f.punt * 10, vest: f.vest * 10 }; f.tot = Object.values(f.c).reduce((a, b) => a + b, 0); });
-      fil.sort((a, b) => (b.ok - a.ok) || b.tot - a.tot);
-      const g = fil.find((f) => f.ok);
+      const { fil, g } = trabajadorMes(res);
       const n1 = (v) => v.toFixed(1);
-      return `<section class="tm-prev"><div class="tm-cab"><div><span class="tm-tag">Vista previa</span><h2>Trabajador del mes</h2><p>Calidad 50 % | Volumen bien hecho 30 % | Puntualidad 10 % | Vestimenta 10 %. Para ganar: 75 % o más a tiempo en proyectos y en tickets.</p></div>
-        ${g ? `<div class="tm-gana">${typeof avMini === "function" ? avMini(g.n) : ""}<div><small>Ganaría</small><b>${g.n}</b><span>${n1(g.tot)} de 100 | ${g.hechos} trabajos a tiempo</span></div></div>` : '<div class="tm-gana"><div><small>Nadie cumple el mínimo este mes</small></div></div>'}</div>
+      return `<section class="tm-prev"><div class="tm-cab"><div><span class="tm-tag">Nuevo</span><h2>Trabajador del mes</h2><p>Calidad 50 % | Volumen bien hecho 30 % | Puntualidad 10 % | Vestimenta 10 %. Para ganar: 75 % o más a tiempo en proyectos y en tickets.</p></div>
+        ${g ? `<div class="tm-gana">${typeof avMini === "function" ? avMini(g.n) : ""}<div><small>Trabajador del mes</small><b>${g.n}</b><span>${n1(g.tot)} de 100 | ${g.hechos} trabajos a tiempo</span></div></div>` : '<div class="tm-gana"><div><small>Nadie cumple el mínimo este mes</small></div></div>'}</div>
         <div class="tm-tabla"><table><thead><tr><th>Persona</th><th>Trabajos a tiempo</th><th>Proyectos<br><small>25</small></th><th>Tickets<br><small>25</small></th><th>Volumen<br><small>30</small></th><th>Puntualidad<br><small>10</small></th><th>Vestimenta<br><small>10</small></th><th>Total<br><small>100</small></th><th>Puntaje actual<br><small>20</small></th></tr></thead><tbody>
         ${fil.map((f) => `<tr class="${f === g ? "tm-g" : ""} ${f.ok ? "" : "tm-no"}"><td><b>${f.n}</b>${f.ok ? "" : '<em>No llega al 75 %</em>'}</td><td>${f.hechos} de ${f.asig}</td><td>${n1(f.c.proy)}</td><td>${n1(f.c.tick)}</td><td>${n1(f.c.vol)}</td><td>${n1(f.c.punt)}</td><td>${n1(f.c.vest)}</td><td class="tm-t">${n1(f.tot)}</td><td>${f.final.toFixed(2)}</td></tr>`).join("")}
         </tbody></table></div></section>`;
@@ -4920,7 +4925,7 @@
         <tbody>${[...res].sort((a, b) => b.final - a.final).map((r) => { const mx = Math.max(...res.map((x) => x.final)), c = (v) => `<td class="dt-n t-${tono(v)}">${v.toFixed(2)}</td>`; return `<tr>
           <td><span class="dm-nom"><i class="av" style="${fondoAv(r.n)}">${letraAv(r.n)}</i>${r.n}</span></td>
           <td>${r.raw.tareas}</td><td>${r.raw.hechas}</td>${c(r.v.proy)}<td>${r.raw.tks}</td><td>${r.raw.aTiempo}</td>${c(r.v.tick)}<td>${r.m.tardanzas}</td>${c(r.v.punt)}${c(r.v.vest)}
-          <td class="dt-n dt-final t-${tono(r.final)}">${r.final.toFixed(2)}</td><td>${r.final === mx ? `<span class="dt-gan">${ic("trofeo")}Ganador</span>` : "Finalista"}</td></tr>`; }).join("")}</tbody>
+          <td class="dt-n dt-final t-${tono(r.final)}">${r.final.toFixed(2)}</td><td>${r.n === (trabajadorMes(res).g || {}).n ? `<span class="dt-gan">${ic("trofeo")}Ganador</span>` : "Finalista"}</td></tr>`; }).join("")}</tbody>
         <tfoot><tr><td>Promedio del equipo</td><td colspan="3"><span class="dt-prom">${prom("proy").toFixed(2)}</span></td><td colspan="3"><span class="dt-prom">${prom("tick").toFixed(2)}</span></td><td colspan="2"><span class="dt-prom">${prom("punt").toFixed(2)}</span></td><td><span class="dt-prom">${prom("vest").toFixed(2)}</span></td><td colspan="2"><span class="dt-prom dt-prom-final">${(res.reduce((a, r) => a + r.final, 0) / res.length).toFixed(2)}</span></td></tr></tfoot>
       </table></div>
 ` : `
