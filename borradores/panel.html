@@ -4864,9 +4864,10 @@
     const { error } = await sb.from("puntaje_manual").upsert({ mes, perfil: ID_DE[n], tardanzas: m.tardanzas, vestimenta: m.vestimenta }, { onConflict: "mes,perfil" });
     estadoGuardado(error ? "error" : "ok", error);
   }
+  const VEN_TABLA = ["Carlos"]; // además de la Team Líder, ven la vista de tabla del Dashboard
   function pintarDash() {
     if (window.sb && !MANUAL_LISTO[mesDash]) cargarManual(mesDash);
-    const cont = document.getElementById("vistaDash"), jefa = yo === JEFA;
+    const cont = document.getElementById("vistaDash"), jefa = yo === JEFA, verTabla = jefa || VEN_TABLA.includes(yo);
     const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Setiembre", "Octubre", "Noviembre", "Diciembre"];
     const hoyMes = new Date().toISOString().slice(0, 7);
     const meses = [...new Set([hoyMes, ...tickets.map((t) => t.fecha.slice(0, 7))])].sort().reverse();
@@ -4914,10 +4915,10 @@
       ${gestionProyectos()}
       </section>
       <div class="mis-cab dash-cab"><div><h2>Dashboard</h2><p>Rendimiento del equipo de marketing | escala de 0 a 20 puntos.</p></div>
-        <div class="dash-acc">${jefa ? `<button class="cal-btn" id="dashVista">${vistaTabla ? `<span class="mas-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg></span>Vista gráfica` : `<span class="mas-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></span>Vista detallada`}</button>` : ""}
+        <div class="dash-acc">${verTabla ? `<button class="cal-btn" id="dashVista">${vistaTabla ? `<span class="mas-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg></span>Vista gráfica` : `<span class="mas-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></span>Vista detallada`}</button>` : ""}
           <div class="dash-desc"><button class="cal-btn" id="dashDesc"><span class="desc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="desc-toque"><g class="desc-flecha"><path d="M12 5v10M7.5 10.5 12 15l4.5-4.5"/></g></g><path class="desc-suelo" d="M5 20h14"/></svg></span>Descargar</button><div class="dash-menu" hidden><button data-d="pdf">PDF (para imprimir o enviar)</button><button data-d="csv">Excel (.csv)</button></div></div>
           <label class="tk-mes"><select id="dashMes" title="Mes evaluado">${meses.map((m) => `<option value="${m}" ${m === mesDash ? "selected" : ""}>${nomMes(m)}${m === hoyMes ? " (este mes)" : ""}</option>`).join("")}</select></label></div></div>
-      ${vistaTabla && jefa ? `
+      ${vistaTabla && verTabla ? `
       <div class="dt-caja"><table class="dt">
         <thead><tr><th rowspan="2">Colaborador</th><th colspan="3" class="p1">Proyectos del mes (30%)</th><th colspan="3" class="p2">Tickets a tiempo (30%)</th><th colspan="2" class="p3">Puntualidad (20%)</th><th class="p4">Vestimenta (20%)</th><th colspan="2" class="pf">Evaluación final</th></tr>
           <tr><th class="p1">Asignadas</th><th class="p1">Hechas</th><th class="p1">Puntos</th><th class="p2">Tickets</th><th class="p2">A tiempo</th><th class="p2">Puntos</th><th class="p3">Tardanzas</th><th class="p3">Puntos</th><th class="p4">Puntos</th><th class="pf">Puntaje</th><th class="pf">Estado</th></tr></thead>
