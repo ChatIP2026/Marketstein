@@ -2280,7 +2280,12 @@
 .p-alta .gp-cico svg{animation:gpAlta 1.6s ease-in-out infinite;transform-origin:50% 60%}@keyframes gpAlta{0%,60%,100%{transform:rotate(0) scale(1)}10%{transform:rotate(-10deg) scale(1.08)}20%{transform:rotate(10deg) scale(1.08)}30%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}50%{transform:rotate(0)}}
 .p-media .gp-cico svg{animation:gpMedia 2.8s linear infinite}@keyframes gpMedia{to{transform:rotate(360deg)}}
 .p-baja .gp-cico svg{animation:gpBaja 1.8s ease-in-out infinite}@keyframes gpBaja{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,2px)}}
-@media(prefers-reduced-motion:reduce){.gp-cico svg{animation:none!important}}.gp-cuerpo{height:360px;overflow-y:auto;padding-right:4px;margin-right:-4px;scrollbar-width:thin;scrollbar-color:#d4d4d8 transparent}.gp-cuerpo::-webkit-scrollbar{width:6px}.gp-cuerpo::-webkit-scrollbar-thumb{background:#d4d4d8;border-radius:6px}</style>
+@media(prefers-reduced-motion:reduce){.gp-cico svg{animation:none!important}}.gp-cuerpo{height:360px;overflow-y:auto;padding-right:4px;margin-right:-4px;scrollbar-width:thin;scrollbar-color:#d4d4d8 transparent}.gp-cuerpo::-webkit-scrollbar{width:6px}.gp-cuerpo::-webkit-scrollbar-thumb{background:#d4d4d8;border-radius:6px}.dt tr.dt-ganrow td{background:#fff3c4!important;border-top:1px solid #f5d77a;border-bottom:1px solid #f5d77a}.dt tr.dt-ganrow td:first-child{box-shadow:inset 4px 0 0 #e0a800}.dt tr.dt-ganrow .dm-nom{font-weight:800}
+.dt-gan{display:inline-flex!important;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;background:linear-gradient(135deg,#ffe27a,#f5b400 55%,#ffe27a);background-size:200% 100%;color:#4a3400!important;font-weight:800;box-shadow:0 4px 14px rgba(245,180,0,.45);animation:ganBrillo 2.6s linear infinite;position:relative;overflow:hidden}
+@keyframes ganBrillo{to{background-position:-200% 0}}
+.dt-copa{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff6d1;animation:copaSalta 1.4s ease-in-out infinite;transform-origin:50% 90%}.dt-copa svg{width:14px;height:14px;color:#b07800}
+@keyframes copaSalta{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-12deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-3px) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.dt-gan,.dt-copa{animation:none}}</style>
 <script>
   // ===== VISTA PREVIA: copia de tus proyectos reales (6 oct 2026). NO está conectada a Supabase:
   // nada de lo que hagas aquí se guarda ni afecta a la página real.
@@ -4920,10 +4925,10 @@
       <div class="dt-caja"><table class="dt">
         <thead><tr><th rowspan="2">Colaborador</th><th colspan="3" class="p1">Proyectos del mes (30%)</th><th colspan="3" class="p2">Tickets a tiempo (30%)</th><th colspan="2" class="p3">Puntualidad (20%)</th><th class="p4">Vestimenta (20%)</th><th colspan="2" class="pf">Evaluación final</th></tr>
           <tr><th class="p1">Asignadas</th><th class="p1">Hechas</th><th class="p1">Puntos</th><th class="p2">Tickets</th><th class="p2">A tiempo</th><th class="p2">Puntos</th><th class="p3">Tardanzas</th><th class="p3">Puntos</th><th class="p4">Puntos</th><th class="pf">Puntaje</th><th class="pf">Estado</th></tr></thead>
-        <tbody>${[...res].sort((a, b) => b.final - a.final).map((r) => { const mx = Math.max(...res.map((x) => x.final)), c = (v) => `<td class="dt-n t-${tono(v)}">${v.toFixed(2)}</td>`; return `<tr>
+        <tbody>${(() => { const gn = (trabajadorMes(res).g || {}).n; return [...res].sort((a, b) => (b.n === gn) - (a.n === gn) || b.final - a.final); })().map((r) => { const esG = r.n === (trabajadorMes(res).g || {}).n, c = (v) => `<td class="dt-n t-${tono(v)}">${v.toFixed(2)}</td>`; return `<tr${esG ? ' class="dt-ganrow"' : ""}>
           <td><span class="dm-nom"><i class="av" style="${fondoAv(r.n)}">${letraAv(r.n)}</i>${r.n}</span></td>
           <td>${r.raw.tareas}</td><td>${r.raw.hechas}</td>${c(r.v.proy)}<td>${r.raw.tks}</td><td>${r.raw.aTiempo}</td>${c(r.v.tick)}<td>${r.m.tardanzas}</td>${c(r.v.punt)}${c(r.v.vest)}
-          <td class="dt-n dt-final t-${tono(r.final)}">${r.final.toFixed(2)}</td><td>${r.n === (trabajadorMes(res).g || {}).n ? `<span class="dt-gan">${ic("trofeo")}Ganador</span>` : "Finalista"}</td></tr>`; }).join("")}</tbody>
+          <td class="dt-n dt-final t-${tono(r.final)}">${r.final.toFixed(2)}</td><td>${esG ? `<span class="dt-gan"><span class="dt-copa">${ic("trofeo")}</span>Ganador</span>` : "Finalista"}</td></tr>`; }).join("")}</tbody>
         <tfoot><tr><td>Promedio del equipo</td><td colspan="3"><span class="dt-prom">${prom("proy").toFixed(2)}</span></td><td colspan="3"><span class="dt-prom">${prom("tick").toFixed(2)}</span></td><td colspan="2"><span class="dt-prom">${prom("punt").toFixed(2)}</span></td><td><span class="dt-prom">${prom("vest").toFixed(2)}</span></td><td colspan="2"><span class="dt-prom dt-prom-final">${(res.reduce((a, r) => a + r.final, 0) / res.length).toFixed(2)}</span></td></tr></tfoot>
       </table></div>
 ` : `
