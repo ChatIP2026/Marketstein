@@ -2285,7 +2285,11 @@
 @keyframes ganBrillo{to{background-position:-200% 0}}
 .dt-copa{display:inline-grid;place-items:center;width:18px;height:18px;background:none;animation:copaSalta 1.4s ease-in-out infinite;transform-origin:50% 90%}.dt-copa svg{width:18px;height:18px;color:#5a3d00}
 @keyframes copaSalta{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-12deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-3px) rotate(12deg)}}
-@media(prefers-reduced-motion:reduce){.dt-gan,.dt-copa{animation:none}}</style>
+@media(prefers-reduced-motion:reduce){.dt-gan,.dt-copa{animation:none}}.idc.idc-oro{background:radial-gradient(120% 140% at 85% 0%,#fff1b8 0%,#f2c94c 38%,#c8961e 72%,#8a6210 100%);color:#2b1d00;box-shadow:0 30px 70px rgba(150,105,10,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.idc.idc-oro::after{background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);background-size:250% 100%;animation:idcOro 3.2s linear infinite}@keyframes idcOro{from{background-position:150% 0}to{background-position:-100% 0}}
+.idc.idc-oro .idc-top{color:#5a3d00}.idc.idc-oro :is(b,.idc-info b,.idc-nota b){color:#2b1d00!important}.idc.idc-oro :is(small,.idc-pie,.idc-pie *,.idc-stats span){color:#5a3d00!important}
+.idc.idc-oro .idc-stats div{background:rgba(255,255,255,.28)!important;border-color:rgba(120,80,0,.25)!important}
+.idc-top>span{display:inline-flex;align-items:center;gap:6px}.idc-copa svg{width:16px;height:16px;display:block;animation:copaSalta 1.4s ease-in-out infinite;transform-origin:50% 90%}.idc.idc-oro>*{position:relative;z-index:1}.idc.idc-oro,.idc.idc-oro *{color:#2b1d00}.idc.idc-oro .idc-top,.idc.idc-oro .idc-top *{color:#4a3200!important}.idc.idc-oro .idc-nota svg path{fill:#fff!important;stroke:#8a6210;stroke-width:1}.idc.idc-oro .idc-stats small,.idc.idc-oro .idc-pie,.idc.idc-oro .idc-pie *{color:#4a3200!important;opacity:1!important}.idc.idc-oro b{opacity:1!important}</style>
 <script>
   // ===== VISTA PREVIA: copia de tus proyectos reales (6 oct 2026). NO está conectada a Supabase:
   // nada de lo que hagas aquí se guarda ni afecta a la página real.
@@ -3192,7 +3196,17 @@
   }
 
   // ===== Mi ID card: tarjeta personal al centro con el fondo desenfocado =====
-  function abrirIdCard() {
+  // Trabajador del mes anterior: su ID card sale dorada los primeros 7 días del mes (hora de Lima)
+  async function ganadorMesAnterior() {
+    const hoy = new Date().toLocaleDateString("en-CA", { timeZone: "America/Lima" }), dia = +hoy.slice(8, 10);
+    if (dia > 7 && !/idoro/.test(location.search)) return null;
+    const d = new Date(+hoy.slice(0, 4), +hoy.slice(5, 7) - 2, 1), prev = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    if (window.sb && MANUAL_LISTO[prev] !== true) { try { await cargarManual(prev); } catch (e) {} }
+    const g = trabajadorMes(EVALUADOS.map((n) => puntaje(n, prev))).g;
+    return g ? { n: g.n, mes: prev } : null;
+  }
+  async function abrirIdCard() {
+    const gan = SOLICITANTES[yo] ? null : await ganadorMesAnterior().catch(() => null), oro = gan && gan.n === yo;
     document.querySelector(".idc-fondo")?.remove();
     const ext = !!SOLICITANTES[yo], mes = new Date().toISOString().slice(0, 7);
     const per = personas.find((x) => x.nombre === yo);
@@ -3212,8 +3226,8 @@
     }
     const f = document.createElement("div");
     f.className = "idc-fondo";
-    f.innerHTML = `<div class="idc" role="dialog" aria-label="Mi ID card">
-        <div class="idc-top"><span>RABBIT ID</span>${rbMini()}</div>
+    f.innerHTML = `<div class="idc${oro ? " idc-oro" : ""}" role="dialog" aria-label="Mi ID card">
+        <div class="idc-top"><span>${oro ? `<span class="idc-copa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>TRABAJADOR DEL MES | ${["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SETIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"][+gan.mes.slice(5) - 1]}` : "RABBIT ID"}</span>${rbMini()}</div>
         <div class="idc-cuerpo">
           <i class="av idc-foto" style="${fondoAv(yo)}">${letraAv(yo)}</i>
           <div class="idc-info"><b>${esc(yo)}${per ? " " + esc(per.apellido) : ""}</b>${estrellas}</div>
