@@ -2274,7 +2274,7 @@
   .tk-opc { font-style: normal; font-weight: 400; color: #999; }
   .tkd-entrega { position: relative; } .tk-cambiar { display: inline-flex; margin-top: 8px; background: #fff; color: #0a0a0a; font-size: .74rem; font-weight: 700; border-radius: 8px; padding: 5px 10px; cursor: pointer; position: relative; }
   .tk-cambiar input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; min-height: 0 !important; padding: 0 !important; }
-</style>
+.tm-prev{background:#fff;border-radius:22px;padding:20px;margin-bottom:18px;filter:drop-shadow(0 0 1.5px rgba(255,212,92,.8))}.tm-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:14px}.tm-cab h2{margin:4px 0 2px;font-size:1.15rem}.tm-cab p{margin:0;color:#777;font-size:.82rem;max-width:620px}.tm-tag{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#fff4c2;color:#7a5b00;padding:3px 9px;border-radius:999px}.tm-gana{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#fffaf0,#fff2cc);border-radius:16px;padding:10px 16px}.tm-gana small{display:block;font-size:.7rem;color:#8a6d00;font-weight:700;text-transform:uppercase}.tm-gana b{font-size:1.05rem}.tm-gana span{display:block;font-size:.78rem;color:#666}.tm-tabla{overflow-x:auto}.tm-tabla table{width:100%;border-collapse:collapse;font-size:.84rem}.tm-tabla th{text-align:center;font-size:.72rem;color:#777;font-weight:700;padding:8px;border-bottom:1px solid #eee}.tm-tabla th small{color:#aaa;font-weight:600}.tm-tabla th:first-child,.tm-tabla td:first-child{text-align:left}.tm-tabla td{text-align:center;padding:10px 8px;border-bottom:1px solid #f3f3f3}.tm-tabla td em{display:block;font-style:normal;font-size:.7rem;color:#dc2626}.tm-t{font-weight:800}.tm-g{background:#fffaf0}.tm-no{color:#999}</style>
 <script>
   // ===== VISTA PREVIA: copia de tus proyectos reales (6 oct 2026). NO está conectada a Supabase:
   // nada de lo que hagas aquí se guarda ni afecta a la página real.
@@ -4534,10 +4534,10 @@
     document.body.classList.add("en-vivo");
     sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") avisoSesion("Tu sesión se cerró. Recarga para volver a entrar."); });
     sb.auth.getSession().then(async ({ data }) => {
-      if (!data.session) return (location.href = "login.html");
+      if (!data.session) return (location.href = (location.protocol==="file:"?"login.html":"/login"));
       const { data: p } = await sb.from("perfiles").select("*").eq("id", data.session.user.id).single();
       // Quien solo deja tickets puede entrar sin contraseña: a esa persona no se le exige crear una
-      if (!p || !p.activa || (p.debe_cambiar_clave && p.rol !== "solicitante")) { await sb.auth.signOut(); return (location.href = "login.html"); }
+      if (!p || !p.activa || (p.debe_cambiar_clave && p.rol !== "solicitante")) { await sb.auth.signOut(); return (location.href = (location.protocol==="file:"?"login.html":"/login")); }
       window.miPerfil = p;
       VEN_PERSONAS.length = 0; if (p.admin_personas || p.rol === "jefa") VEN_PERSONAS.push(p.nombre);
       if (p.rol === "solicitante") SOLICITANTES[p.nombre] = p.area;
@@ -4551,7 +4551,7 @@
       // Recién ahora, con todo pintado para esta persona, se muestra el panel
       requestAnimationFrame(() => { document.body.classList.remove("sin-sesion"); rabbitHola(); quizasTutorial(); });
     });
-    document.addEventListener("click", async (e) => { if (e.target.closest("#mpSalir")) { e.preventDefault(); e.stopImmediatePropagation(); await sb.auth.signOut(); location.href = "login.html"; } }, true);
+    document.addEventListener("click", async (e) => { if (e.target.closest("#mpSalir")) { e.preventDefault(); e.stopImmediatePropagation(); await sb.auth.signOut(); location.href = (location.protocol==="file:"?"login.html":"/login"); } }, true);
   }
 
   // ===== Personas: cuentas con acceso a Rabbit (las crea el equipo de marketing) =====
@@ -4884,7 +4884,23 @@
         return `<g class="db-grupo" data-k="${k}"><rect x="${gx}" y="${BT}" width="${gw - 2}" height="${BH - BT - BB}" class="db-hit"/>${w ? SERIES_B.map(([key], i) => barra(x0 + i * (bw + 4), w[key], key)).join("") : `<rect x="${x0}" y="${by(0) - 4}" width="${bw * 2 + 4}" height="4" rx="2" fill="rgba(255,255,255,.12)"/>`}
           <text x="${gx + (gw - 2) / 2}" y="${BH - 8}" class="dg-t" text-anchor="middle">Sem ${k + 1}</text></g>`; }).join("");
     const defs = `<defs><pattern id="rayas" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/></pattern>${SERIES_B.map(([k, , c]) => `<linearGradient id="bg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity=".12"/></linearGradient>`).join("")}</defs>`;
-    cont.innerHTML = `
+    const previaTM = (() => {
+      if (!/previa/.test(location.search)) return "";
+      const fil = res.map((r) => { const hechos = r.raw.hechas + r.raw.aTiempo, asig = r.raw.tareas + r.raw.tks;
+        const pp = r.raw.tareas ? r.raw.hechas / r.raw.tareas : 1, pt = r.raw.tks ? r.raw.aTiempo / r.raw.tks : 1;
+        return { n: r.n, hechos, asig, pp, pt, punt: r.v.punt / 20, vest: r.v.vest / 20, final: r.final, ok: pp >= 0.75 && pt >= 0.75 }; });
+      const mx = Math.max(1, ...fil.map((f) => f.hechos));
+      fil.forEach((f) => { f.c = { proy: f.pp * 25, tick: f.pt * 25, vol: (f.hechos / mx) * 30, punt: f.punt * 10, vest: f.vest * 10 }; f.tot = Object.values(f.c).reduce((a, b) => a + b, 0); });
+      fil.sort((a, b) => (b.ok - a.ok) || b.tot - a.tot);
+      const g = fil.find((f) => f.ok);
+      const n1 = (v) => v.toFixed(1);
+      return `<section class="tm-prev"><div class="tm-cab"><div><span class="tm-tag">Vista previa</span><h2>Trabajador del mes</h2><p>Calidad 50 % | Volumen bien hecho 30 % | Puntualidad 10 % | Vestimenta 10 %. Para ganar: 75 % o más a tiempo en proyectos y en tickets.</p></div>
+        ${g ? `<div class="tm-gana">${typeof avMini === "function" ? avMini(g.n) : ""}<div><small>Ganaría</small><b>${g.n}</b><span>${n1(g.tot)} de 100 | ${g.hechos} trabajos a tiempo</span></div></div>` : '<div class="tm-gana"><div><small>Nadie cumple el mínimo este mes</small></div></div>'}</div>
+        <div class="tm-tabla"><table><thead><tr><th>Persona</th><th>Trabajos a tiempo</th><th>Proyectos<br><small>25</small></th><th>Tickets<br><small>25</small></th><th>Volumen<br><small>30</small></th><th>Puntualidad<br><small>10</small></th><th>Vestimenta<br><small>10</small></th><th>Total<br><small>100</small></th><th>Puntaje actual<br><small>20</small></th></tr></thead><tbody>
+        ${fil.map((f) => `<tr class="${f === g ? "tm-g" : ""} ${f.ok ? "" : "tm-no"}"><td><b>${f.n}</b>${f.ok ? "" : '<em>No llega al 75 %</em>'}</td><td>${f.hechos} de ${f.asig}</td><td>${n1(f.c.proy)}</td><td>${n1(f.c.tick)}</td><td>${n1(f.c.vol)}</td><td>${n1(f.c.punt)}</td><td>${n1(f.c.vest)}</td><td class="tm-t">${n1(f.tot)}</td><td>${f.final.toFixed(2)}</td></tr>`).join("")}
+        </tbody></table></div></section>`;
+    })();
+    cont.innerHTML = `${previaTM}
       <section class="gp-zona">
       <div class="mis-cab"><div><h2>Gestión de proyectos</h2><p>Avance de todos los proyectos del equipo | toca uno para ver sus tareas.</p></div></div>
       <div class="kpis dk-kpis">${[["t-listo", "listo", "Proyectos completados", "kListos"], ["t-en_curso", "en_curso", "Proyectos activos", "kActivos"], ["t-listo", "listo", "Tareas completadas", "kTareasOk"], ["t-sin_empezar", "sin_empezar", "Tareas pendientes", "kPend"]].map(([c, ico, t, id]) => `

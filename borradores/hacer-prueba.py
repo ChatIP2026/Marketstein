@@ -4,7 +4,7 @@ R = [
     ('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>\n', ''),
     ('let yo = "Ariana";\n  try { yo = localStorage.getItem("rabbit-yo") || yo; } catch (e) {}', 'let yo = "Hilary";'),
     ('const WEB_REAL = /vercel\\.app$/.test(location.hostname);', 'const WEB_REAL = false;'),
-    ('document.getElementById("mpSalir").onclick = () => { location.href = "login.html"; };',
+    ('document.getElementById("mpSalir").onclick = () => { location.href = (location.protocol==="file:"?"login.html":"/login"); };',
      'document.getElementById("mpSalir").onclick = () => { menuPerfil.hidden = true; avisar("Esta es una versión de prueba: no hay sesión que cerrar"); };'),
     ('<details class="mp-demo"><summary>Vista previa: cambiar de persona</summary>', '<details class="mp-demo" open><summary>Entrar como otra persona</summary>'),
     ('<title>', '<title>Prueba | '),
@@ -46,7 +46,7 @@ for a, b in [
     ('let yo = "Ariana";\n  try { yo = localStorage.getItem("rabbit-yo") || yo; } catch (e) {}', 'let yo = "Ana";'),
     ('const SOLICITANTES = { Romano: "Comercial",', 'const SOLICITANTES = { Ana: "Legal", Romano: "Comercial",'),
     ('const WEB_REAL = /vercel\\.app$/.test(location.hostname);', 'const WEB_REAL = true;'),
-    ('document.getElementById("mpSalir").onclick = () => { location.href = "login.html"; };',
+    ('document.getElementById("mpSalir").onclick = () => { location.href = (location.protocol==="file:"?"login.html":"/login"); };',
      'document.getElementById("mpSalir").onclick = () => { menuPerfil.hidden = true; avisar("Vista de prueba: no hay sesión que cerrar"); };'),
     ('<title>', '<title>Persona nueva | '),
 ]:
