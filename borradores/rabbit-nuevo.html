@@ -4896,16 +4896,8 @@
         return `<g class="db-grupo" data-k="${k}"><rect x="${gx}" y="${BT}" width="${gw - 2}" height="${BH - BT - BB}" class="db-hit"/>${w ? SERIES_B.map(([key], i) => barra(x0 + i * (bw + 4), w[key], key)).join("") : `<rect x="${x0}" y="${by(0) - 4}" width="${bw * 2 + 4}" height="4" rx="2" fill="rgba(255,255,255,.12)"/>`}
           <text x="${gx + (gw - 2) / 2}" y="${BH - 8}" class="dg-t" text-anchor="middle">Sem ${k + 1}</text></g>`; }).join("");
     const defs = `<defs><pattern id="rayas" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/></pattern>${SERIES_B.map(([k, , c]) => `<linearGradient id="bg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity=".12"/></linearGradient>`).join("")}</defs>`;
-    const previaTM = (() => {
-      const { fil, g } = trabajadorMes(res);
-      const n1 = (v) => v.toFixed(1);
-      return `<section class="tm-prev"><div class="tm-cab"><div><span class="tm-tag">Nuevo</span><h2>Trabajador del mes</h2><p>Calidad 50 % | Volumen bien hecho 30 % | Puntualidad 10 % | Vestimenta 10 %. Para ganar: 75 % o más a tiempo en proyectos y en tickets.</p></div>
-        ${g ? `<div class="tm-gana">${typeof avMini === "function" ? avMini(g.n) : ""}<div><small>Trabajador del mes</small><b>${g.n}</b><span>${n1(g.tot)} de 100 | ${g.hechos} trabajos a tiempo</span></div></div>` : '<div class="tm-gana"><div><small>Nadie cumple el mínimo este mes</small></div></div>'}</div>
-        <div class="tm-tabla"><table><thead><tr><th>Persona</th><th>Trabajos a tiempo</th><th>Proyectos<br><small>25</small></th><th>Tickets<br><small>25</small></th><th>Volumen<br><small>30</small></th><th>Puntualidad<br><small>10</small></th><th>Vestimenta<br><small>10</small></th><th>Total<br><small>100</small></th><th>Puntaje actual<br><small>20</small></th></tr></thead><tbody>
-        ${fil.map((f) => `<tr class="${f === g ? "tm-g" : ""} ${f.ok ? "" : "tm-no"}"><td><b>${f.n}</b>${f.ok ? "" : '<em>No llega al 75 %</em>'}</td><td>${f.hechos} de ${f.asig}</td><td>${n1(f.c.proy)}</td><td>${n1(f.c.tick)}</td><td>${n1(f.c.vol)}</td><td>${n1(f.c.punt)}</td><td>${n1(f.c.vest)}</td><td class="tm-t">${n1(f.tot)}</td><td>${f.final.toFixed(2)}</td></tr>`).join("")}
-        </tbody></table></div></section>`;
-    })();
-    cont.innerHTML = `${previaTM}
+    
+    cont.innerHTML = `
       <section class="gp-zona">
       <div class="mis-cab"><div><h2>Gestión de proyectos</h2><p>Avance de todos los proyectos del equipo | toca uno para ver sus tareas.</p></div></div>
       <div class="kpis dk-kpis">${[["t-listo", "listo", "Proyectos completados", "kListos"], ["t-en_curso", "en_curso", "Proyectos activos", "kActivos"], ["t-listo", "listo", "Tareas completadas", "kTareasOk"], ["t-sin_empezar", "sin_empezar", "Tareas pendientes", "kPend"]].map(([c, ico, t, id]) => `
