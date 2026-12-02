@@ -5012,8 +5012,8 @@
       a.download = `Dashboard_Rabbit_${mesDash}.csv`; a.click();
       avisar("⬇ Descargando el dashboard en Excel");
     }));
-    if (!cont.querySelector(".db-svg")) return;
     cont.querySelectorAll(".dm-cols input").forEach((inp) => (inp.onchange = () => { MANUAL[mesDash][inp.dataset.n][inp.dataset.c] = Math.max(0, +inp.value || 0); if (window.sb) guardarManual(mesDash, inp.dataset.n); pintarDash(); }));
+    if (!cont.querySelector(".db-svg")) return;
     // Anillo de pilares: al pasar por un pilar se resalta su segmento
     cont.querySelectorAll("[data-pa]").forEach((el) => { el.onmouseenter = () => cont.querySelector(".pa-caja").setAttribute("data-on", el.dataset.pa); el.onmouseleave = () => cont.querySelector(".pa-caja").removeAttribute("data-on"); });
     const bsvg = cont.querySelector(".db-svg"), btip = cont.querySelector(".db-tip");
