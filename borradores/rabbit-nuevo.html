@@ -4846,8 +4846,12 @@
     return out;
   }
   // ===== Gestión de proyectos (Dashboard): efectividad y proyectos por prioridad =====
+  // Filtro por mes de Gestión de proyectos ("" = todos). Cuenta el mes de la fecha límite (o de creación si no tiene)
+  let mesGP = "";
+  const mesDeP = (p) => String(p.fecha_limite || p.created_at || "").slice(0, 7);
+  const proysGP = () => [...mapaP.values()].filter((p) => !mesGP || mesDeP(p) === mesGP);
   function gestionProyectos() {
-    const ps = [...mapaP.values()], tot = ps.length, hechos = ps.filter((p) => p.estado === "listo").length;
+    const ps = proysGP(), tot = ps.length, hechos = ps.filter((p) => p.estado === "listo").length;
     const pct = tot ? Math.round((hechos / tot) * 100) : 0;
     const bloques = Array.from({ length: tot }, (_, i) => `<i class="${i < hechos ? "on" : ""}"></i>`).join("");
     const cuenta = (e) => ps.filter((p) => p.estado === e).length;
@@ -4936,9 +4940,11 @@
     
     cont.innerHTML = `
       <section class="gp-zona">
-      <div class="mis-cab"><div><h2>Gestión de proyectos</h2><p>Avance de todos los proyectos del equipo | toca uno para ver sus tareas.</p></div></div>
-      <div class="kpis dk-kpis">${[["t-listo", "listo", "Proyectos completados", "kListos"], ["t-en_curso", "en_curso", "Proyectos activos", "kActivos"], ["t-listo", "listo", "Tareas completadas", "kTareasOk"], ["t-sin_empezar", "sin_empezar", "Tareas pendientes", "kPend"]].map(([c, ico, t, id]) => `
-        <div class="kpi ${c}"><div class="kpi-ico">${ICONOS[ico]}</div><div class="kpi-txt">${t}</div><div class="kpi-num">${document.getElementById(id).textContent}</div></div>`).join("")}</div>
+      <div class="mis-cab"><div><h2>Gestión de proyectos</h2><p>Avance de ${mesGP ? "los proyectos de " + nomMes(mesGP) : "todos los proyectos del equipo"} | toca uno para ver sus tareas.</p></div>
+        <label class="tk-mes"><select id="gpMes" title="Filtrar por mes"><option value="">Todos los meses</option>${[...new Set([...mapaP.values()].map(mesDeP).filter(Boolean))].sort().reverse().map((m) => `<option value="${m}" ${m === mesGP ? "selected" : ""}>${nomMes(m)}</option>`).join("")}</select></label></div>
+      <div class="kpis dk-kpis">${(() => { const ps = proysGP(), ids = new Set(ps.map((p) => p.id)), ts = [...mapaT.values()].filter((t) => ids.has(t.proyecto_id)), v = { kListos: ps.filter((p) => p.estado === "listo").length, kActivos: ps.filter((p) => p.estado !== "listo").length, kTareasOk: ts.filter((t) => t.hecha).length, kPend: ts.filter((t) => !t.hecha).length };
+        return [["t-listo", "listo", "Proyectos completados", "kListos"], ["t-en_curso", "en_curso", "Proyectos activos", "kActivos"], ["t-listo", "listo", "Tareas completadas", "kTareasOk"], ["t-sin_empezar", "sin_empezar", "Tareas pendientes", "kPend"]].map(([c, ico, t, id]) => `
+        <div class="kpi ${c}"><div class="kpi-ico">${ICONOS[ico]}</div><div class="kpi-txt">${t}</div><div class="kpi-num">${v[id]}</div></div>`).join(""); })()}</div>
       ${gestionProyectos()}
       </section>
       <div class="mis-cab dash-cab"><div><h2>Dashboard</h2><p>Rendimiento del equipo de marketing | escala de 0 a 20 puntos.</p></div>
@@ -4980,6 +4986,7 @@
     cont.querySelectorAll(".gp-proy").forEach((b) => (b.onclick = () => { b.classList.toggle("abierto"); b.nextElementSibling.hidden = !b.classList.contains("abierto"); }));
     cont.querySelectorAll(".gp-abrir").forEach((b) => (b.onclick = () => abrirProyecto(+b.dataset.id, true)));
     cont.querySelector("#dashMes").onchange = (e) => { mesDash = e.target.value; pintarDash(); };
+    cont.querySelector("#gpMes")?.addEventListener("change", (e) => { mesGP = e.target.value; const y = scrollY; pintarDash(); scrollTo(0, y); });
     cont.querySelector("#dashAnunciar")?.addEventListener("click", async () => {
       const g = trabajadorMes(res).g;
       if (!g) { avisar("Nadie cumple el mínimo de 75 % este mes: no hay a quién anunciar"); return; }
