@@ -4941,16 +4941,16 @@
     cont.innerHTML = `
       <section class="gp-zona">
       <div class="mis-cab"><div><h2>Gestión de proyectos</h2><p>Avance de ${mesGP ? "los proyectos de " + nomMes(mesGP) : "todos los proyectos del equipo"} | toca uno para ver sus tareas.</p></div>
-        <label class="tk-mes"><select id="gpMes" title="Filtrar por mes"><option value="">Todos los meses</option>${[...new Set([...mapaP.values()].map(mesDeP).filter(Boolean))].sort().reverse().map((m) => `<option value="${m}" ${m === mesGP ? "selected" : ""}>${nomMes(m)}</option>`).join("")}</select></label></div>
+        <label class="tk-mes"><select id="gpMes" title="Filtrar por mes"><option value="">Todos los meses</option>${[...new Set([...meses, ...[...mapaP.values()].map(mesDeP).filter(Boolean)])].sort().reverse().map((m) => `<option value="${m}" ${m === mesGP ? "selected" : ""}>${nomMes(m)}${m === hoyMes ? " (este mes)" : ""}</option>`).join("")}</select></label></div>
       <div class="kpis dk-kpis">${(() => { const ps = proysGP(), ids = new Set(ps.map((p) => p.id)), ts = [...mapaT.values()].filter((t) => ids.has(t.proyecto_id)), v = { kListos: ps.filter((p) => p.estado === "listo").length, kActivos: ps.filter((p) => p.estado !== "listo").length, kTareasOk: ts.filter((t) => t.hecha).length, kPend: ts.filter((t) => !t.hecha).length };
         return [["t-listo", "listo", "Proyectos completados", "kListos"], ["t-en_curso", "en_curso", "Proyectos activos", "kActivos"], ["t-listo", "listo", "Tareas completadas", "kTareasOk"], ["t-sin_empezar", "sin_empezar", "Tareas pendientes", "kPend"]].map(([c, ico, t, id]) => `
         <div class="kpi ${c}"><div class="kpi-ico">${ICONOS[ico]}</div><div class="kpi-txt">${t}</div><div class="kpi-num">${v[id]}</div></div>`).join(""); })()}</div>
       ${gestionProyectos()}
       </section>
-      <div class="mis-cab dash-cab"><div><h2>Dashboard</h2><p>Rendimiento del equipo de marketing | escala de 0 a 20 puntos.</p></div>
+      <div class="mis-cab dash-cab"><div><h2>Dashboard</h2><p>Rendimiento del equipo de marketing en ${nomMes(mesDash)}${mesDash === hoyMes ? " (este mes)" : ""} | escala de 0 a 20 puntos.</p></div>
         <div class="dash-acc">${verTabla ? `<button class="cal-btn" id="dashVista">${vistaTabla ? `<span class="mas-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg></span>Vista gráfica` : `<span class="mas-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></span>Vista detallada`}</button>` : ""}
           <div class="dash-desc"><button class="cal-btn" id="dashDesc"><span class="desc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="desc-toque"><g class="desc-flecha"><path d="M12 5v10M7.5 10.5 12 15l4.5-4.5"/></g></g><path class="desc-suelo" d="M5 20h14"/></svg></span>Descargar</button><div class="dash-menu" hidden><button data-d="pdf">PDF (para imprimir o enviar)</button><button data-d="csv">Excel (.csv)</button></div></div>
-          <label class="tk-mes"><select id="dashMes" title="Mes evaluado">${meses.map((m) => `<option value="${m}" ${m === mesDash ? "selected" : ""}>${nomMes(m)}${m === hoyMes ? " (este mes)" : ""}</option>`).join("")}</select></label></div></div>
+          </div></div>
       ${vistaTabla && verTabla ? `
       <div class="dt-caja"><table class="dt">
         <thead><tr><th rowspan="2">Colaborador</th><th colspan="3" class="p1">Proyectos del mes (30%)</th><th colspan="3" class="p2">Tickets a tiempo (30%)</th><th colspan="2" class="p3">Puntualidad (20%)</th><th class="p4">Vestimenta (20%)</th><th colspan="2" class="pf">Evaluación final</th></tr>
@@ -4985,8 +4985,8 @@
               <input type="number" min="0" max="${max}" value="${MANUAL[mesDash][n][c]}" data-n="${n}" data-c="${c}" /><em class="t-${tono(r.v[k])}">${r.v[k].toFixed(1)} pts</em></div>`; }).join("")}</div>`).join("")}</div></div></section>` : ""}`;
     cont.querySelectorAll(".gp-proy").forEach((b) => (b.onclick = () => { b.classList.toggle("abierto"); b.nextElementSibling.hidden = !b.classList.contains("abierto"); }));
     cont.querySelectorAll(".gp-abrir").forEach((b) => (b.onclick = () => abrirProyecto(+b.dataset.id, true)));
-    cont.querySelector("#dashMes").onchange = (e) => { mesDash = e.target.value; pintarDash(); };
-    cont.querySelector("#gpMes")?.addEventListener("change", (e) => { mesGP = e.target.value; const y = scrollY; pintarDash(); scrollTo(0, y); });
+
+    cont.querySelector("#gpMes")?.addEventListener("change", (e) => { mesGP = e.target.value; mesDash = mesGP || new Date().toISOString().slice(0, 7); const y = scrollY; pintarDash(); scrollTo(0, y); });
     cont.querySelector("#dashAnunciar")?.addEventListener("click", async () => {
       const g = trabajadorMes(res).g;
       if (!g) { avisar("Nadie cumple el mínimo de 75 % este mes: no hay a quién anunciar"); return; }
