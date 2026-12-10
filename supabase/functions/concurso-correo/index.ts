@@ -16,7 +16,7 @@ const resp = (d, s = 200) => new Response(JSON.stringify(d), { status: s, header
 const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const TIPO = { A: "Proyectos 2026", B: "Ideas 2027" };
 const FOTOS = ["aixa", "alonso", "andres", "antonio", "ariana", "brenda", "carlos", "dalia", "darwin", "flor", "gaddiel", "gustavo", "hilary", "jose", "juan", "julian", "kassandra", "lender", "luis", "manuel", "mario", "mauricio", "nicol", "oscar", "paola", "pierina", "romano", "sofia", "susana"];
-const sinTilde = (x) => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const sinTilde = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 // "Nicol" + "de la Cruz Vega" → "Nicol de la Cruz"
 const corto = (n, a) => { const o = []; for (const x of String(a || "").trim().split(/\s+/).filter(Boolean)) { o.push(x); if (!/^(de|del|la|las|los)$/i.test(x)) break; } return (n + " " + o.join(" ")).trim(); };
 const foto = (nombre, t) => {
