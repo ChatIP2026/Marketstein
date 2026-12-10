@@ -3033,12 +3033,14 @@
       + (ext ? `<button class="mp-acc" id="mpMisTk">${IC('<path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6Z"/>')}Mis tickets</button>`
         : `<button class="mp-acc" id="mpMis">${IC('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>')}Mi entorno</button>` + (yo === JEFA ? `<button class="mp-acc" id="mpDash">${IC('<rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/>')}Dashboard</button>` : ""))
       + (VEN_PERSONAS.includes(yo) ? `<button class="mp-acc" id="mpPer">${IC('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .6 3.5 2.4 3.5 5.4"/>')}Personas</button>` : "")
+      + (VEN_PERSONAS.includes(yo) ? `<button class="mp-acc" id="mpCon">${IC('<path d="M8 21h8M12 15v6M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 6h2.5v1.5A3 3 0 0 1 16.6 10.4M7 6H4.5v1.5A3 3 0 0 0 7.4 10.4"/>')}Concurso</button>` : "")
       + (esSolicitante() ? `<button class="mp-acc" id="mpTuto">${IC('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>')}Ver tutorial</button>` : "")
       + `<button class="mp-acc salir" id="mpSalir">${IC('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>')}Cerrar sesión</button>`;
     document.getElementById("mpMisTk")?.addEventListener("click", () => { menuPerfil.hidden = true; mesTk = "todos"; filtroTk = "todos"; irA("tickets"); });
     document.getElementById("mpMis")?.addEventListener("click", () => { menuPerfil.hidden = true; irA("mis"); });
     document.getElementById("mpDash")?.addEventListener("click", () => { menuPerfil.hidden = true; irA("dashboard"); });
     document.getElementById("mpPer")?.addEventListener("click", () => { menuPerfil.hidden = true; irA("personas"); });
+    document.getElementById("mpCon")?.addEventListener("click", () => { menuPerfil.hidden = true; window.abrirAccesosConcurso(); });
     document.getElementById("mpTuto")?.addEventListener("click", () => { menuPerfil.hidden = true; irA("tickets"); setTimeout(iniciarTutorial, 200); });
     document.getElementById("mpId").onclick = () => { menuPerfil.hidden = true; abrirIdCard(); };
     document.getElementById("mpSalir").onclick = () => { location.href = (location.protocol==="file:"?"login.html":"/login"); };
@@ -5059,5 +5061,66 @@
 
 <aside id="detalle" class="detalle" aria-label="Detalle del proyecto"></aside>
 <script>(()=>{const tg=c=>{const col=c.closest(".gp-col");if(!col)return;col.classList.toggle("plegada");try{const o=JSON.parse(localStorage.getItem("rabbit_gp_pleg")||"{}");o[col.dataset.gpk]=col.classList.contains("plegada");localStorage.setItem("rabbit_gp_pleg",JSON.stringify(o))}catch(e){}};
-document.addEventListener("click",e=>{const c=e.target.closest(".gp-ccab");if(c)tg(c)});document.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".gp-ccab");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tg(c)}})})()</script></body>
+document.addEventListener("click",e=>{const c=e.target.closest(".gp-ccab");if(c)tg(c)});document.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".gp-ccab");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tg(c)}})})()</script><style>
+  /* Concurso de proyectos: lista de contraseñas (solo quien administra Personas) */
+  .cca { position: fixed; inset: 0; z-index: 9000; background: #f2f2f2; overflow: auto; font-family: Inter, system-ui, sans-serif; color: #111; }
+  .cca-w { max-width: 860px; margin: 0 auto; padding: 22px 16px 40px; }
+  .cca-volver { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; font-weight: 600; margin-bottom: 18px; }
+  .cca-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .cca h1 { font-size: 22px; margin: 0 0 6px; } .cca-sub { color: #737373; margin: 0; font-size: 14px; max-width: 52ch; }
+  .cca-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 18px; overflow: hidden; }
+  .cca table { width: 100%; border-collapse: collapse; }
+  .cca th { text-align: left; font-size: 12px; color: #8a8a8a; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 14px 18px; border-bottom: 1px solid #f0f0f0; }
+  .cca td { padding: 12px 18px; border-bottom: 1px solid #f5f5f5; font-size: 14px; } .cca tr:last-child td { border: 0; }
+  .cca-pe { display: flex; align-items: center; gap: 10px; } .cca-pe small { display: block; color: #8a8a8a; font-size: 12px; font-weight: 400; margin-top: 1px; }
+  .cca-av { width: 34px; height: 34px; border-radius: 50%; background: #fff3c4; display: grid; place-items: center; font-weight: 700; color: #7a5c00; flex: none; }
+  .cca code { font-family: Consolas, monospace; font-size: 15px; font-weight: 700; letter-spacing: 2px; background: #fffaf0; border: 1px solid #f0d27a; padding: 5px 10px; border-radius: 8px; }
+  .cca-ac { text-align: right; white-space: nowrap; }
+  .cca-bt { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid #e5e5e5; background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: #111; cursor: pointer; }
+  .cca-bt.ok, .cca-bt.neg { background: #111; border-color: #111; color: #fff; } .cca-bt.neg { height: 40px; padding: 0 16px; } .cca-bt:disabled { opacity: .45; cursor: default; }
+  .cca-msj { padding: 28px 18px; text-align: center; color: #737373; font-size: 14px; }
+  @media (max-width: 640px) { .cca th { display: none; } .cca td { display: block; border: 0; padding: 6px 16px; } .cca tr { display: block; border-bottom: 1px solid #f0f0f0; padding: 8px 0; } .cca-ac { text-align: left; } }
+</style>
+<script>
+// ===== Concurso de proyectos: contraseñas de cada persona (menú del perfil > Concurso) =====
+(() => {
+  const FN = "https://aqjmdlrafjjzdrqnogid.supabase.co/functions/v1/concurso-correo";
+  const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const corto = (n, a) => { const o = []; for (const x of String(a || "").trim().split(/\s+/).filter(Boolean)) { o.push(x); if (!/^(de|del|la|las|los)$/i.test(x)) break; } return (n + " " + o.join(" ")).trim(); };
+  const fotos = () => { try { return FOTOS; } catch (e) { return {}; } };
+  let caja = null, lista = [];
+  const cerrar = () => { if (caja) { caja.remove(); caja = null; } };
+  function pinta(msj) {
+    const pend = lista.filter((p) => !p.correo_enviado).length;
+    const filas = lista.map((p) => { const f = fotos()[p.nombre]; return `<tr><td><div class="cca-pe"><span class="cca-av" style="${f ? `background:url(${f}) center/cover` : ""}">${f ? "" : esc(p.nombre[0])}</span><b>${esc(corto(p.nombre, p.apellido))}<small>${p.jurado ? "Jurado" : esc(p.area || "")}</small></b></div></td><td><code>${esc(p.clave)}</code></td><td class="cca-ac"><button class="cca-bt" data-copiar="${esc(p.clave)}">Copiar</button></td></tr>`; }).join("");
+    caja.innerHTML = `<div class="cca-w"><button class="cca-volver" data-cerrar><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Volver a Rabbit</button>
+      <div class="cca-cab"><div><h1>Accesos del concurso</h1><p class="cca-sub">Solo tú ves esta lista. Copia la contraseña para enviársela a quien la necesite.</p></div>
+      ${lista.length ? `<button class="cca-bt neg" data-enviar ${pend ? "" : "disabled"}>${pend ? `Enviar contraseñas por correo (${pend})` : "Correos de acceso enviados"}</button>` : ""}</div>
+      <div class="cca-card">${msj ? `<p class="cca-msj">${msj}</p>` : `<table><tr><th>Persona</th><th>Contraseña</th><th></th></tr>${filas}</table>`}</div></div>`;
+  }
+  async function cargar() {
+    const { data, error } = await window.sb.rpc("cc_accesos_lista");
+    if (error) { lista = []; pinta("No pudimos cargar la lista. Inténtalo de nuevo."); return; }
+    lista = data || []; pinta(lista.length ? "" : "Aún no hay personas registradas.");
+  }
+  window.abrirAccesosConcurso = () => {
+    cerrar(); caja = document.createElement("div"); caja.className = "cca"; document.body.appendChild(caja); pinta("Cargando…"); cargar();
+    caja.addEventListener("click", async (e) => {
+      const t = e.target.closest("button"); if (!t) return;
+      if (t.hasAttribute("data-cerrar")) return cerrar();
+      if (t.dataset.copiar) { try { await navigator.clipboard.writeText(t.dataset.copiar); } catch (x) {} t.textContent = "Copiada"; t.classList.add("ok"); setTimeout(() => { t.textContent = "Copiar"; t.classList.remove("ok"); }, 1500); return; }
+      if (t.hasAttribute("data-enviar")) {
+        const pend = lista.filter((p) => !p.correo_enviado).length;
+        if (!confirm(`Se enviará un correo con su contraseña a ${pend} persona${pend === 1 ? "" : "s"}. ¿Continuar?`)) return;
+        t.disabled = true; t.textContent = "Enviando…";
+        let r = null;
+        try { const { data } = await window.sb.auth.getSession(); r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + data.session.access_token }, body: JSON.stringify({ accion: "acceso" }) }).then((x) => x.json()); } catch (x) {}
+        await cargar();
+        alert(r && r.ok ? (r.fallidos ? `Se enviaron ${r.enviados} correos. ${r.fallidos} no salieron: vuelve a pulsar el botón para reintentar.` : `Listo: se enviaron ${r.enviados} correos.`) : "No se pudieron enviar los correos. Inténtalo de nuevo.");
+      }
+    });
+  };
+})();
+</script>
+</body>
 </html>

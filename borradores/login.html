@@ -171,6 +171,31 @@
   @keyframes saltito{0%,60%,100%{transform:none}66%{transform:translateY(-3px) rotate(-6deg)}72%{transform:translateY(0) rotate(5deg)}78%{transform:rotate(-3deg)}84%{transform:none}}
   .op-navi:hover{animation:none;transform:translateY(-2px);box-shadow:0 10px 26px rgba(200,30,30,.16)!important} .op-navi:hover .op-ic{animation:none}
   .op-nuevo{position:absolute;top:10px;right:12px;background:#c81e1e;color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:2px 8px}
+
+.op-conc{position:relative;overflow:hidden;border-color:#f1dc9a!important;background:linear-gradient(120deg,#fffaf0,#fff 60%)!important}
+.op-conc .op-ic{background:linear-gradient(135deg,#ffe27a,#f5b400)!important;color:#5a3d00!important;overflow:visible;box-shadow:0 6px 16px rgba(245,180,0,.35)}
+.op-conc .op-pill{background:#fff3c4!important;color:#7a5c00!important}
+.copa{width:30px!important;height:30px!important;overflow:visible;animation:copaBaila 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.copa .cbrillo path{transform-box:fill-box;transform-origin:center;animation:cchispa 2s ease-in-out infinite;color:#fff}.copa .b2{animation-delay:.9s!important}
+@keyframes copaBaila{0%,60%,100%{transform:rotate(0) translateY(0)}70%{transform:rotate(-10deg) translateY(-2px)}80%{transform:rotate(9deg) translateY(-2px)}90%{transform:rotate(-4deg)}}
+@keyframes cchispa{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.15)}}
+.op-conc::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,240,190,.9),transparent);transform:skewX(-18deg);animation:barridoOro 3.6s ease-in-out infinite}
+@keyframes barridoOro{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes latidoOro{0%,70%,100%{box-shadow:0 0 0 0 rgba(224,168,0,0)}80%{box-shadow:0 0 0 6px rgba(224,168,0,.22)}}
+.op-conc{animation:latidoOro 3.2s ease-in-out infinite;border-color:#f0d27a!important}
+.op-conc:hover{animation:none;transform:translateY(-2px);box-shadow:0 10px 26px rgba(200,150,0,.2)!important}
+.cc-head{text-align:center;margin:4px 0 16px}.cc-head h2{margin:8px 0 2px;font-size:1.35rem}.cc-head p{margin:0;color:#737373}
+.cc-copa{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#ffe27a,#f5b400);color:#5a3d00;box-shadow:0 10px 24px rgba(245,180,0,.4)}
+.cc-copa .copa{width:38px!important;height:38px!important}
+#ccForm label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 5px}
+#ccForm input,#ccForm select{width:100%;box-sizing:border-box;border:1px solid #e5e5e5;border-radius:12px;padding:11px 12px;font:inherit;background:#fafafa}
+#ccForm .cc-ent{all:unset;box-sizing:border-box;width:100%;text-align:center;margin-top:16px;padding:12px;border-radius:12px;background:#0a0a0a;color:#fff;font-weight:600;cursor:pointer}
+#ccForm .cc-lista{max-height:230px;overflow:auto;margin-top:8px;border:1px solid #eee;border-radius:14px;padding:4px}
+.cc-pe{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;font-size:.9rem;font-weight:600}.cc-pe:hover{background:#f5f5f5}
+.cc-pe i,.cc-sel i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.72rem;font-weight:700;background:#fff3c4;color:#7a5c00}
+.cc-sel{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #f0d27a;background:#fffaf0;border-radius:14px}.cc-sel b{display:block;font-size:.92rem}.cc-sel small{color:#737373;font-size:.76rem}.cc-sel a{margin-left:auto;font-size:.8rem;color:#0a0a0a}
+#ccForm .cc-nota{font-size:.76rem;color:#737373;margin-top:10px;text-align:center}
+.opcion[data-modo="invitado"] .op-ic{background:#0a0a0a!important;color:#fff!important}.cc-campo{margin-bottom:0}.cc-campo input{background:var(--g100,#f5f5f5)!important}.cc-err{display:flex;gap:6px;align-items:center;margin:8px 0 0;font-size:.82rem;color:#dc2626;font-weight:500}.cc-err::before{content:"!";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#dc2626;color:#fff;font-size:.7rem;font-weight:800;flex:none}.cc-tiembla{animation:ccT .35s}@keyframes ccT{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}#ccForm input#ccP{padding-left:46px}#ccForm input#ccP[aria-invalid="true"]{border-color:#dc2626!important;background:#fef2f2!important;box-shadow:0 0 0 4px rgba(220,38,38,.1)!important}
 </style>
 </head>
 <body>
@@ -227,6 +252,20 @@
         <span class="op-txt"><b>Amigo secreto</b><small>Elige tus regalos y tus detalles.</small></span>
         <svg class="op-fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
       </button>
+      <button type="button" class="opcion op-conc" data-cc="abrir">
+        <span class="op-ic"><svg class="copa" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="cbrillo" fill="currentColor" stroke="none"><path class="b1" d="M26 6l.7 1.8L28.5 8.5l-1.8.7L26 11l-.7-1.8L23.5 8.5l1.8-.7Z"/><path class="b2" d="M6 5l.5 1.3L7.8 6.8l-1.3.5L6 8.6l-.5-1.3L4.2 6.8l1.3-.5Z"/></g><path d="M11 27h10M16 18.5v8.5M10 6h12v6.5a6 6 0 0 1-12 0Z"/><path d="M22 8h3.2v1.8A3.4 3.4 0 0 1 21.2 13.1M10 8H6.8v1.8A3.4 3.4 0 0 0 10.8 13.1"/></svg></span>
+        <span class="op-txt"><b>Concurso de proyectos</b><small>Postula o califica proyectos.</small></span>
+        <svg class="op-fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="vista" id="vistaConc" hidden>
+      <a class="volver" href="#" data-cc="volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>Volver</a>
+      <div class="cc-head"><span class="cc-copa"><svg class="copa" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="cbrillo" fill="currentColor" stroke="none"><path class="b1" d="M26 6l.7 1.8L28.5 8.5l-1.8.7L26 11l-.7-1.8L23.5 8.5l1.8-.7Z"/><path class="b2" d="M6 5l.5 1.3L7.8 6.8l-1.3.5L6 8.6l-.5-1.3L4.2 6.8l1.3-.5Z"/></g><path d="M11 27h10M16 18.5v8.5M10 6h12v6.5a6 6 0 0 1-12 0Z"/><path d="M22 8h3.2v1.8A3.4 3.4 0 0 1 21.2 13.1M10 8H6.8v1.8A3.4 3.4 0 0 0 10.8 13.1"/></svg></span><h2>Concurso de proyectos</h2><p>¿Cómo participas?</p></div>
+      <div id="ccOps">
+      <button type="button" class="opcion" data-cc="part"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg></span><span class="op-txt"><b>Postular mi proyecto</b><small>Para todo iPartner.</small></span><svg class="op-fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button type="button" class="opcion" data-cc="jur"><span class="op-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg></span><span class="op-txt"><b>Soy jurado</b><small>Solo Mario y Manuel.</small></span><svg class="op-fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+      <div id="ccForm" hidden></div>
     </div>
     <div class="vista" id="vistaEntrar" hidden>
       <a class="volver" href="#" data-modo="elegir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>Otra forma de entrar</a>
@@ -490,6 +529,8 @@
   try { const m = localStorage.getItem("rabbitModo"); if ((m === "invitado" || m === "entrar") && ![10, 11].includes(new Date().getMonth()) && !/type=recovery/.test(location.hash)) { mostrar(m); if (m === "invitado") cargarInvitados(); } } catch (e) {}
   sb.auth.getSession().then(async ({ data }) => {
     if (!data.session || recuperando || /type=recovery/.test(location.hash)) return;
+    // Quien llega desde el correo del concurso no entra solo al panel: ve el concurso
+    if (/[?&]concurso/.test(location.search)) { sesionLista = true; return; }
     // Quien entró sin contraseña no vuelve a entrar solo: ve la lista con su nombre ya elegido y pulsa Entrar
     let inv = null; try { inv = localStorage.getItem("rabbitInvitado"); } catch (e) {}
     if (inv && inv === data.session.user.id) { await sb.auth.signOut(); if ([10, 11].includes(new Date().getMonth())) return; mostrar("invitado"); cargarInvitados(); return; }
@@ -507,6 +548,51 @@
   })();
   // Amigo secreto y nieve: solo en noviembre y diciembre
   if (![10, 11].includes(new Date().getMonth())) document.querySelectorAll(".op-navi, .copos").forEach((x) => x.remove());
+</script>
+<script src="cc-fotos.js" defer></script>
+<script>
+// ===== Concurso de proyectos: eliges tu nombre y entras con tu contraseña del concurso =====
+(()=>{const V=document.getElementById("vistaConc"),O=document.getElementById("ccOps"),F=document.getElementById("ccForm");
+const SB="https://aqjmdlrafjjzdrqnogid.supabase.co",KEY="sb_publishable_EYSGo1Od8olfwv79ItxRzg_WDLfk1zf";
+const rpc=(fn,a)=>fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY,Authorization:"Bearer "+KEY},body:JSON.stringify(a||{})}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const sinT=x=>x.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const corto=(n,a)=>{const o=[];for(const x of String(a||"").trim().split(/\s+/).filter(Boolean)){o.push(x);if(!/^(de|del|la|las|los)$/i.test(x))break}return (n+" "+o.join(" ")).trim()};
+let quien=null,jurado=false,GENTE=null,pidiendo=null;
+const cargar=()=>pidiendo||(pidiendo=rpc("cc_personas").then(l=>{GENTE=l.map(p=>({id:p.id,n:corto(p.nombre,p.apellido),j:p.jurado}))}).catch(()=>{pidiendo=null;throw 0}));
+const lista=()=>(GENTE||[]).filter(p=>p.j===jurado);
+const fk=n=>{const FO=window.CC_FOTOS||{},k=sinT(n.split(" ")[0]);return Object.keys(FO).find(x=>sinT(x)===k)};
+const fo=n=>{const k=fk(n);return k?`background:url(${window.CC_FOTOS[k]}) center/cover`:""};
+const ini=n=>n.split(" ").filter(x=>/^[A-ZÁÉÍÓÚÑ]/.test(x)).map(x=>x[0]).slice(0,2).join("");const fi=n=>fk(n)?"":esc(ini(n));
+function elegir(j){jurado=j;quien=null;pinta();if(!GENTE)cargar().then(pinta,pinta)}
+function pinta(){
+ if(!quien){F.innerHTML=`<label>${jurado?"¿Qué jurado eres?":"¿Quién eres?"}</label>${jurado?"":`<input id="ccQ" placeholder="Escribe tu nombre…" autocomplete="off">`}<div class="cc-lista" id="ccL"></div>`;
+  const q=F.querySelector("#ccQ"),L=F.querySelector("#ccL");const f=()=>{if(!GENTE){L.innerHTML=`<p class="cc-nota">${pidiendo?"Cargando…":'No pudimos cargar la lista. <a href="#" data-cc="reint">Reintentar</a>'}</p>`;return}
+   const v=sinT(q?q.value:"");L.innerHTML=lista().filter(p=>sinT(p.n).includes(v)).map(p=>`<button type="button" class="cc-pe" data-cc="quien" data-id="${p.id}"><i style="${fo(p.n)}">${fi(p.n)}</i>${esc(p.n)}</button>`).join("")||'<p class="cc-nota">No encontramos ese nombre.</p>'};if(q){q.oninput=f;setTimeout(()=>q.focus(),50)}f()}
+ else{F.innerHTML=`<div class="cc-sel"><i style="${fo(quien.n)}">${fi(quien.n)}</i><div><b>${esc(quien.n)}</b><small>${jurado?"Jurado":"Participante"}</small></div><a href="#" data-cc="otro">Cambiar</a></div><label>Contraseña</label><div class="campo cc-campo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="ccP" type="password" placeholder="La que te llegó por correo" autocomplete="off" autocapitalize="characters"><button type="button" class="ver" id="ccOjo" aria-label="Mostrar contraseña"></button></div><p class="cc-err" id="ccErr" hidden></p><button type="button" class="cc-ent" data-cc="ir">${jurado?"Entrar como jurado":"Entrar al concurso"}</button><p class="cc-nota">¿No tienes tu contraseña? Pídela a Marketing.</p>`;setTimeout(()=>F.querySelector("#ccP").focus(),50)}}
+const todas=()=>document.querySelectorAll(".vista");
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-cc]");if(!t)return;e.preventDefault();const a=t.dataset.cc;
+if(a==="abrir"){todas().forEach(x=>x.hidden=x!==V);O.hidden=false;F.hidden=true;cargar().catch(()=>{})}
+else if(a==="volver"){if(!F.hidden){F.hidden=true;O.hidden=false}else{todas().forEach(x=>x.hidden=x.id!=="vistaElegir")}}
+else if(a==="part"||a==="jur"){O.hidden=true;F.hidden=false;elegir(a==="jur")}
+else if(a==="reint"){cargar().then(pinta,pinta);pinta()}
+else if(a==="quien"){quien=GENTE.find(p=>p.id===t.dataset.id);pinta()}
+else if(a==="otro"){quien=null;pinta()}
+else if(a==="ir"){const P=document.getElementById("ccP"),E=document.getElementById("ccErr");const err=m=>{P.setAttribute("aria-invalid","true");E.textContent=m;E.hidden=false;P.classList.remove("cc-tiembla");void P.offsetWidth;P.classList.add("cc-tiembla");P.focus()};
+ if(!P.value.trim())return err("Escribe tu contraseña.");if(t.disabled)return;t.disabled=true;const txt=t.textContent;t.textContent="Entrando…";
+ try{const r=await rpc("cc_entrar",{p_id:quien.id,p_clave:P.value.trim()});
+  if(r.error){t.disabled=false;t.textContent=txt;return err(r.error==="bloqueo"?"Demasiados intentos. Espera 5 minutos e inténtalo de nuevo.":"Contraseña incorrecta. Revísala e inténtalo de nuevo.")}
+  sessionStorage.setItem("rabbitConcurso",JSON.stringify({id:r.id,clave:P.value.trim(),nombre:r.nombre,apellido:r.apellido,area:r.area,cargo:r.cargo,jurado:r.jurado}));
+  location.href=location.protocol==="file:"||location.pathname.startsWith("/borradores/")?"concurso.html":"/concurso"}
+ catch(x){t.disabled=false;t.textContent=txt;err("No pudimos conectar. Inténtalo de nuevo.")}}});
+// Orden de las opciones: concurso, amigo secreto, iniciar sesión y crear ticket
+(()=>{const ops=[...document.querySelectorAll("#vistaElegir .opcion")];if(ops.length){const p=ops[0].parentNode;ops.reverse().forEach(o=>p.appendChild(o))}})();
+const ABIERTO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',CERRADO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.1 6.1C3.4 8 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/></svg>';
+new MutationObserver(()=>{const b=document.getElementById("ccOjo");if(b&&!b.dataset.ok){b.dataset.ok=1;b.innerHTML=ABIERTO;b.onclick=()=>{const P=document.getElementById("ccP"),ver=P.type==="password";P.type=ver?"text":"password";b.innerHTML=ver?CERRADO:ABIERTO;b.setAttribute("aria-label",ver?"Ocultar contraseña":"Mostrar contraseña");P.focus()}}}).observe(F,{childList:true,subtree:true});
+document.addEventListener("input",e=>{if(e.target.id==="ccP"){e.target.removeAttribute("aria-invalid");const E=document.getElementById("ccErr");if(E)E.hidden=true}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ccP"){e.preventDefault();document.querySelector('#ccForm [data-cc="ir"]').click()}});
+// El botón del correo abre directo el concurso: /login?concurso
+addEventListener("load",()=>{if(/[?&]concurso/.test(location.search))setTimeout(()=>{const b=document.querySelector('[data-cc="abrir"]');b&&b.click()},300)})})();
 </script>
 </body>
 </html>
