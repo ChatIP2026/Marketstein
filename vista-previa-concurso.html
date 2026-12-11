@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concurso de Proyectos · Vista previa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--mor:#24164f;--mor2:#3b2a7a;--lila:#ece8fb;--nar:#f2741f;--nar2:#fde9dc;--oro:#c9a227;--oro2:#fdf5dc;--verde:#1f8a4c;--verde2:#e3f5ea;--gris:#f4f3f8;--borde:#e3e1ec;--txt:#1b1530;--tenue:#6b6684}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#ecebf2;color:var(--txt)}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--borde);display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.top b{font-size:.85rem;color:var(--tenue);font-weight:600}
+.rol{display:flex;gap:6px;flex-wrap:wrap}.rol button{border:1px solid var(--borde);background:#fff;border-radius:99px;padding:7px 14px;font:600 .82rem Inter;cursor:pointer;color:var(--txt)}
+.rol button.on{background:var(--mor);color:#fff;border-color:var(--mor)}
+.nota-p{margin-left:auto;font-size:.75rem;color:var(--tenue)}
+.app{max-width:1040px;margin:18px auto 40px;padding:0 16px}
+.hero{background:linear-gradient(135deg,#24164f,#160d33);color:#fff;border-radius:24px;padding:26px;position:relative;overflow:hidden}
+.hero h1{margin:6px 0 4px;font-size:1.9rem}.hero p{margin:0;color:#c9c2ea}
+.logo{font-weight:800;font-size:1.3rem}.logo span{color:var(--nar)}
+.chip{display:inline-block;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 12px;font-size:.78rem;font-weight:600;position:absolute;right:22px;top:22px}
+.etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.et{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;font-size:.78rem;color:#c9c2ea}
+.et b{display:block;color:#fff;font-size:.86rem;margin-bottom:2px}.et.on{background:rgba(242,116,31,.18);border-color:rgba(242,116,31,.6)}.et.ok b::before{content:"✓ ";color:#7be3a6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:18px}
+.acc{display:flex;gap:14px;align-items:center;cursor:pointer;transition:.15s}.acc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(36,22,79,.08)}
+.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none}.ic svg{width:24px;height:24px}
+.acc b{display:block;font-size:1.02rem}.acc small{color:var(--tenue);font-size:.82rem}
+.crit{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.crit div{border-radius:12px;padding:10px 12px;font-size:.84rem}.crit b{font-size:1.1rem;margin-right:4px}
+.k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);font-weight:700}
+h2{margin:18px 0 4px;font-size:1.4rem}.sub{color:var(--tenue);margin:0 0 14px;font-size:.9rem}
+.back{background:none;border:0;color:var(--mor2);font:600 .9rem Inter;cursor:pointer;padding:0;margin-top:6px}
+.pasos{display:flex;gap:6px;margin:10px 0 4px}.pasos i{flex:1;height:6px;border-radius:9px;background:var(--lila)}.pasos i.on{background:var(--nar)}
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 4px}label small{display:block;font-weight:400;color:var(--tenue)}
+input,textarea,select{width:100%;border:1px solid var(--borde);border-radius:12px;padding:11px 12px;font:inherit;background:#fff}textarea{min-height:84px;resize:vertical}
+.btns{display:flex;gap:10px;margin-top:16px}.b1,.b2,.b3{flex:1;border-radius:14px;padding:13px;font:700 .95rem Inter;cursor:pointer;border:1px solid var(--borde);background:#fff;color:var(--txt)}
+.b1{background:var(--nar);border-color:var(--nar);color:#fff}.b3{background:var(--mor);border-color:var(--mor);color:#fff}.b1:disabled,.b3:disabled{opacity:.4;cursor:not-allowed}
+.tabs{display:flex;background:#e7e5f0;border-radius:14px;padding:4px;margin:6px 0 12px}.tabs button{flex:1;border:0;background:none;border-radius:10px;padding:10px;font:600 .9rem Inter;color:var(--tenue);cursor:pointer}.tabs button.on{background:#fff;color:var(--txt)}
+.proy{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--borde);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.proy b{display:block}.proy small{color:var(--tenue)}.proy .es{margin-left:auto;font-weight:700;font-size:.88rem}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cr{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:14px;margin-bottom:10px}
+.crh{display:flex;justify-content:space-between;font-weight:700}.crh span{color:var(--nar)}
+.esc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.esc button{border:1px solid var(--borde);background:#fff;border-radius:10px;padding:9px 0;font:700 1rem Inter;cursor:pointer}
+.esc button.on{background:var(--mor);color:#fff;border-color:var(--mor)}.esc button:disabled{cursor:default}
+.desc{font-size:.8rem;color:var(--tenue);margin-top:6px}
+.otro{opacity:.75}.otro .esc button.on{background:var(--mor2)}
+.vivo{display:flex;align-items:center;justify-content:space-between;background:var(--mor);color:#fff;border-radius:16px;padding:14px 18px;margin-top:6px}
+.vivo b{font-size:1.8rem}.vivo small{color:#c9c2ea}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7be3a6;margin-right:6px;animation:p 1.4s infinite}@keyframes p{50%{opacity:.3}}
+.rk{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--borde);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.rk .n{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;background:var(--gris);color:var(--tenue)}
+.rk.fin{border-color:#ecd98a}.rk.fin .n{background:var(--oro);color:#3a2c00}
+.rk.gan{border:2px solid var(--oro);background:linear-gradient(90deg,#fff8e0,#fff)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:99px;padding:3px 9px;margin-top:4px}.tag.f{background:var(--oro2);color:#7a5c00}.tag.g{background:var(--oro);color:#3a2c00}
+.rk .pt{margin-left:auto;font-size:1.5rem;font-weight:800}
+.oculto{text-align:center;padding:40px 20px;background:#fff;border:1px dashed #cfcbe0;border-radius:18px}
+.oculto svg{width:46px;height:46px;color:var(--mor2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stats div{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px}.stats b{display:block;font-size:1.5rem}.stats small{color:var(--tenue)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:#1b1530;color:#fff;padding:12px 18px;border-radius:14px;font-size:.9rem;transition:.4s;z-index:50;max-width:92vw}
+.toast.ver{transform:translateX(-50%) translateY(0)}
+.velo{position:fixed;inset:0;background:rgba(20,12,40,.5);display:none;place-items:center;z-index:40;padding:16px}.velo.on{display:grid}
+.mail{background:#fff;border-radius:18px;max-width:520px;width:100%;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.3)}
+.mail .mh{background:linear-gradient(135deg,#24164f,#160d33);color:#fff;padding:22px;text-align:center}.mail .mh b{display:block;font-size:1.3rem;margin-top:6px}
+.mail .mb{padding:20px}.mail li{margin:6px 0}
+.lock{display:flex;gap:10px;align-items:center;background:var(--lila);border-radius:14px;padding:12px 14px;font-size:.86rem;margin-bottom:12px}
+.confeti{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media(max-width:760px){.grid,.crit,.etapas,.stats{grid-template-columns:1fr 1fr}.dual{grid-template-columns:1fr}.chip{position:static;margin-bottom:8px}}
+
+/* ===== Estilo Rabbit ===== */
+:root{--mor:#0a0a0a;--mor2:#333;--lila:#f1f1f3;--nar:#0a0a0a;--nar2:#f1f1f3;--oro:#e0a800;--oro2:#fff3c4;--gris:#f5f5f5;--borde:#e6e6e9;--txt:#0a0a0a;--tenue:#737373}
+body{background:#f5f5f5}
+.top{background:#fff}
+.rol button.on{background:#0a0a0a;border-color:#0a0a0a}
+.hero{background:#fff;color:#0a0a0a;border:1px solid var(--borde);box-shadow:0 10px 30px rgba(0,0,0,.05)}
+.hero p{color:#737373}.chip{border-color:var(--borde);color:#0a0a0a;background:#fafafa}
+.logo{display:flex;align-items:center;gap:10px;font-size:1rem;color:#0a0a0a}.logo img{height:44px}.logo span{color:inherit}
+.et{background:#fafafa;border-color:var(--borde);color:#737373}.et b{color:#0a0a0a}
+.et.on{background:#0a0a0a;border-color:#0a0a0a;color:#cfcfcf}.et.on b{color:#fff}.et.ok b::before{color:#16a34a}
+.card{box-shadow:0 6px 18px rgba(0,0,0,.04)}
+.ic{background:#f1f1f3!important;color:#0a0a0a!important}
+.crit div{background:#f5f5f5!important;color:#0a0a0a!important;border:1px solid var(--borde)}
+.pasos i.on{background:#0a0a0a}
+.b1{background:#0a0a0a;border-color:#0a0a0a}.b3{background:#fff;color:#0a0a0a;border-color:#0a0a0a}
+.crh span{color:#0a0a0a}
+.vivo{background:#0a0a0a}
+.rk.fin{border-color:#f5d77a}.rk.gan{background:#fff8e1}
+.mail .mh{background:#0a0a0a}
+.tabs{background:#ececef}
+.proy .es{color:#0a0a0a!important}
+</style></head><body>
+<div class="top"><b>Vista previa · Ver como:</b>
+<div class="rol" id="rol"><button data-r="part" class="on">Participante (Andrea)</button><button data-r="mario">Mario · jurado</button><button data-r="manuel">Manuel · jurado</button><button data-r="admin">Hilary · administradora</button></div>
+<span class="nota-p">Datos de ejemplo · nada se guarda</span></div>
+<div class="app" id="app"></div>
+<div class="toast" id="toast"></div>
+<div class="velo" id="velo"><div class="mail" id="mail"></div></div>
+<canvas class="confeti" id="conf"></canvas>
+<script>
+const CR=[{k:"c1",t:"Problema, solución e impacto",p:35},{k:"c2",t:"Resultados, viabilidad y sostenibilidad",p:30},{k:"c3",t:"Innovación y escalabilidad",p:20},{k:"c4",t:"Sustentación",p:15}];
+const NIV=["","Insuficiente: no se entiende el aporte.","Básico: aporte poco claro o sin datos.","Cumple: aporte claro y medible.","Destaca: entre «Cumple» y «Referente».","Referente: ejemplo a seguir para la empresa."];
+const P=[
+ {id:1,n:"Respuestas rápidas de Postventa",a:"Postventa",c:"A",por:"Lender Sayago"},
+ {id:2,n:"Control de calidad de informes",a:"Procesos",c:"A",por:"Paola Quevedo"},
+ {id:3,n:"Tablero de consumo para sectoristas",a:"Business",c:"A",por:"Flor Mendez"},
+ {id:4,n:"Inventario de plantillas de propuesta",a:"Renewals",c:"A",por:"Nicol de la Cruz"},
+ {id:5,n:"Primera semana sin dudas",a:"Legal & Bienestar",c:"B",por:"Andrea"},
+ {id:6,n:"Alertas de renovación de contratos",a:"Renewals",c:"B",por:"Darwin Hoyos"},
+ {id:7,n:"Biblioteca de demos en video",a:"Business",c:"B",por:"Aixa Enriquez"},
+ {id:8,n:"Rabbit: marketing en un solo lugar",a:"Onboarding & Growth",c:"B",por:"Carlos del Castillo"}];
+const CAT={A:"Categoría A · Proyecto implementado 2026",B:"Categoría B · Propuesta innovadora 2027"};
+// notas[jurado][proyecto][criterio] = 1..5
+const N={mario:{1:{c1:4,c2:4,c3:3},2:{c1:4,c2:3,c3:4},3:{c1:3,c2:4,c3:3},4:{c1:3,c2:2,c3:3},6:{c1:4,c2:3,c3:3},7:{c1:3,c2:3,c3:4},8:{c1:5,c2:4,c3:4}},
+ manuel:{1:{c1:5,c2:4,c3:3},2:{c1:4,c2:4,c3:3},3:{c1:3,c2:3,c3:4},4:{c1:2,c2:3,c3:3},5:{c1:4,c2:4,c3:3},6:{c1:3,c2:4,c3:3},7:{c1:3,c2:2,c3:3},8:{c1:4,c2:5,c3:4}}};
+let rol="part",vista="inicio",cat="A",sel=null,fase=0,paso=1; // fase 0: votando, 1: finalistas, 2: ganador
+const pts=(niv,p)=>niv?niv/5*p:0;
+const subJ=(j,id,conSus)=>{const x=N[j][id]||{};return CR.filter(c=>conSus||c.k!=="c4").reduce((a,c)=>a+pts(x[c.k],c.p),0)};
+const prom=(id,conSus)=>(subJ("mario",id,conSus)+subJ("manuel",id,conSus))/2;
+const compl=(j,id,conSus)=>{const x=N[j][id]||{};return CR.filter(c=>conSus||c.k!=="c4").every(c=>x[c.k])};
+const fin=c=>P.filter(p=>p.c===c).sort((a,b)=>prom(b.id)-prom(a.id)).slice(0,3).map(p=>p.id);
+const f1=x=>x.toFixed(1).replace(".",",");
+const ico={doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/>',chk:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/>',tro:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',ojo:'<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3.3 4.4M6.1 6.1C3.9 7.6 2.5 9.8 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
+const svg=(k,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c||"currentColor"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ico[k]}</svg>`;
+const toast=t=>{const e=document.getElementById("toast");e.innerHTML=t;e.classList.add("ver");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("ver"),2600)};
+const nom={part:"Andrea",mario:"Mario",manuel:"Manuel",admin:"Hilary"},rolT={part:"Participante",mario:"Jurado",manuel:"Jurado",admin:"Administradora del concurso"};
+function etapas(){const E=[["Postulaciones","cierran vie 11 dic, 6:00 p. m."],["Evaluación escrita","14 al 15 dic · jurado"],["Final y sustentación","18 dic · finalistas"],["Ganador","se revela al cierre"]];const on=fase===0?1:fase===1?2:3;
+ return `<div class="etapas">${E.map((e,i)=>`<div class="et ${i===on?"on":i<on?"ok":""}"><b>${e[0]}</b>${e[1]}</div>`).join("")}</div>`}
+function inicio(){const j=rol==="mario"||rol==="manuel";
+ return `<div class="hero"><div class="logo"><img src="borradores/rabbit-navidad.png" alt="">Rabbit <span style="color:#a3a3a3;font-weight:500">| iPartner</span></div><span class="chip">Concurso de Proyectos 2026</span><h1>Hola, ${nom[rol]}</h1><p>Rol: ${rolT[rol]}</p>${etapas()}</div>
+ <div class="grid">
+ ${rol!=="admin"?`<div class="card acc" data-go="postular"><div class="ic" style="background:var(--nar2);color:var(--nar)">${svg("doc")}</div><div><b>Postular proyecto</b><small>${rol==="part"?"Borrador guardado · paso 2 de 4":"Cualquier persona de iPartner"}</small></div></div>`:""}
+ ${j||rol==="admin"?`<div class="card acc" data-go="evaluar"><div class="ic" style="background:var(--lila);color:var(--mor2)">${svg("chk")}</div><div><b>Evaluar proyectos</b><small>${j?`${P.filter(p=>compl(rol,p.id)).length} de ${P.length} calificados`:"Avance de Mario y Manuel"}</small></div></div>`:""}
+ <div class="card acc" data-go="resultados"><div class="ic" style="background:var(--oro2);color:var(--oro)">${svg("tro")}</div><div><b>Resultados</b><small>${fase===0?"Se revelan al cierre":fase===1?"Finalistas publicados":"Ganadores publicados"}</small></div></div>
+ </div>
+ <div class="card" style="margin-top:12px"><span class="k">Criterios · 100 puntos</span><div class="crit">
+ <div style="background:var(--nar2);color:#9a3d0a"><b>35</b>Problema, solución e impacto</div><div style="background:var(--lila);color:var(--mor2)"><b>30</b>Resultados, viabilidad y sostenibilidad</div><div style="background:var(--lila);color:var(--mor2)"><b>20</b>Innovación y escalabilidad</div><div style="background:var(--oro2);color:#7a5c00"><b>15</b>Sustentación (solo finalistas)</div></div></div>`}
+function postular(){const T=["Datos del proyecto","Problema, solución e impacto","Resultados, viabilidad y sostenibilidad","Innovación y escalabilidad"];
+ let f="";if(paso===1)f=`<label>Nombre del proyecto<input value="Primera semana sin dudas"></label><label>Categoría<select><option>${CAT.B}</option><option>${CAT.A}</option></select></label><label>Equipo<input value="Andrea · Legal & Bienestar"></label><label>Enlace o archivos de apoyo <small>Opcional: presentación, video o documento</small><input placeholder="https://"></label>`;
+ if(paso===2)f=`<label>Problema<small>¿Qué dolor resuelve y a quién afecta? Incluye un dato si lo tienes.</small><textarea>Cada nuevo colaborador pregunta lo mismo en su primera semana. La información está repartida y el jefe dedica unas 6 horas por ingreso.</textarea></label><label>Solución<small>¿En qué consiste, con qué herramienta y quién la usa?</small><textarea>Un kit digital en Drive con checklist de 5 días, 8 videos cortos y un compañero padrino.</textarea></label><label>Impacto<small>¿Qué cambia, para cuántos y cómo se mide?</small><textarea placeholder="Ej.: ahorra 90 horas de jefaturas al año; se mide con…"></textarea></label>`;
+ if(paso===3)f=`<label>Resultados o metas<small>¿Qué lograste o qué esperas lograr? Con números.</small><textarea></textarea></label><label>Viabilidad<small>¿Qué recursos, tiempo y personas necesita?</small><textarea></textarea></label><label>Sostenibilidad<small>¿Cómo se mantiene en el tiempo?</small><textarea></textarea></label>`;
+ if(paso===4)f=`<label>Innovación<small>¿Qué tiene de nuevo frente a lo que ya existe?</small><textarea></textarea></label><label>Escalabilidad<small>¿Puede servir a otras áreas o crecer?</small><textarea></textarea></label>`;
+ return `<button class="back" data-go="inicio">‹ Inicio</button><h2>Ficha de postulación</h2><div class="pasos">${[1,2,3,4].map(i=>`<i class="${i<=paso?"on":""}"></i>`).join("")}</div><p class="sub">Paso ${paso} de 4 · ${T[paso-1]} · borrador guardado automáticamente</p>
+ <div class="card">${f}<div class="btns"><button class="b2" data-paso="${paso-1}" ${paso===1?"disabled":""}>Atrás</button><button class="b1" data-paso="${paso+1}">${paso===4?"Enviar postulación":"Siguiente paso"}</button></div></div>`}
+function evaluar(){const j=rol==="mario"||rol==="manuel";
+ if(sel)return calificar();
+ const lista=P.filter(p=>p.c===cat);
+ return `<button class="back" data-go="inicio">‹ Inicio</button><h2>${j?"Proyectos para calificar":"Avance del jurado"}</h2><p class="sub">Evaluación escrita · criterios 1 a 3 · cierra el 15 dic</p>
+ <div class="stats"><div><b>${P.filter(p=>compl("mario",p.id)).length}/${P.length}</b><small>calificados por Mario</small></div><div><b>${P.filter(p=>compl("manuel",p.id)).length}/${P.length}</b><small>calificados por Manuel</small></div><div><b>${P.length}</b><small>proyectos admitidos</small></div></div>
+ <div class="tabs"><button data-cat="A" class="${cat==="A"?"on":""}">Categoría A</button><button data-cat="B" class="${cat==="B"?"on":""}">Categoría B</button></div>
+ ${lista.map(p=>{const ok=j?compl(rol,p.id):compl("mario",p.id)&&compl("manuel",p.id);return `<div class="proy" data-sel="${p.id}"><div class="ic" style="width:40px;height:40px;background:${ok?"var(--verde2)":"var(--nar2)"};color:${ok?"var(--verde)":"var(--nar)"}">${svg(ok?"chk":"doc")}</div><div><b>${p.n}</b><small>${p.a} · ${p.por}</small></div><span class="es" style="color:${ok?"var(--verde)":"var(--nar)"}">${j?(ok?"Editar":"Calificar"):(ok?"Ambos listos":"Pendiente")}</span></div>`}).join("")}`}
+function bloque(j,p,edit){const x=N[j][p.id]||(N[j][p.id]={});const sus=fase>=1&&fin(p.c).includes(p.id);
+ return `<div class="${edit?"":"otro"}"><div class="k" style="margin-bottom:8px">${edit?"Tu calificación":"Notas de "+nom[j]}</div>
+ ${CR.map(c=>{const dis=c.k==="c4"&&!sus;return `<div class="cr" style="${dis?"border-style:dashed;background:#f7f6fb":""}"><div class="crh">${c.t}<span>${dis?"—":f1(pts(x[c.k],c.p))} / ${c.p}</span></div>
+ ${dis?`<div class="desc">Se habilita si el proyecto llega a la final.</div>`:`<div class="esc">${[1,2,3,4,5].map(v=>`<button ${edit?`data-v="${v}" data-c="${c.k}"`:"disabled"} class="${x[c.k]===v?"on":""}">${v}</button>`).join("")}</div><div class="desc">${x[c.k]?NIV[x[c.k]]:"Sin calificar"}</div>`}</div>`}).join("")}</div>`}
+function calificar(){const p=P.find(q=>q.id===sel);const j=rol==="mario"||rol==="manuel";const otro=rol==="mario"?"manuel":"mario";const sus=fase>=1&&fin(p.c).includes(p.id);
+ return `<button class="back" data-sel="0">‹ Proyectos</button><h2>${p.n}</h2><p class="sub">${CAT[p.c]} · ${p.a} · Postulado por ${p.por}</p>
+ <div class="dual">${j?bloque(rol,p,true)+bloque(otro,p,false):bloque("mario",p,false)+bloque("manuel",p,false)}</div>
+ <div class="vivo"><div><span class="pulse"></span><small>Promedio de Mario y Manuel · en vivo</small></div><div><b id="vivoN">${f1(prom(p.id,sus))}</b> <small>/ ${sus?100:85}</small></div></div>
+ ${j?`<div class="btns"><button class="b1" data-sel="0">Guardar y volver</button></div>`:""}`}
+function resultados(){const adm=rol==="admin";
+ if(fase===0&&!adm)return `<button class="back" data-go="inicio">‹ Inicio</button><h2>Resultados</h2><div class="oculto">${svg("ojo")}<h3>Los resultados aún no se revelan</h3><p class="sub">Los finalistas y el ganador se anuncian al cierre del concurso. Te llegará un correo.</p></div>`;
+ const lista=P.filter(p=>p.c===cat).sort((a,b)=>(fase===2?prom(b.id,1)-prom(a.id,1):prom(b.id)-prom(a.id)));const F=fin(cat);const G=fase===2?lista[0].id:null;
+ const mostrar=adm||fase>=1;
+ return `<button class="back" data-go="inicio">‹ Inicio</button><h2>Resultados</h2><p class="sub">${fase===0?"Solo tú ves este ranking · aún no se publica":fase===1?"Finalistas publicados · falta la sustentación":"Ganadores publicados"}</p>
+ ${adm&&fase===0?`<div class="lock">${svg("lock",getComputedStyle(document.body).getPropertyValue("--mor2"))}<span>El ranking está oculto para todos. Se publica solo cuando uses los botones de abajo.</span></div>`:""}
+ <div class="tabs"><button data-cat="A" class="${cat==="A"?"on":""}">Categoría A</button><button data-cat="B" class="${cat==="B"?"on":""}">Categoría B</button></div>
+ ${lista.filter(p=>adm||F.includes(p.id)).map((p,i)=>{const esF=F.includes(p.id)&&(fase>=1||adm),esG=p.id===G;return `<div class="rk ${esG?"gan":esF?"fin":""}"><span class="n">${esG?"🏆":i+1}</span><div><b>${p.n}</b><br><small style="color:var(--tenue)">${p.a} · ${p.por}</small><br>${esG?'<span class="tag g">Ganador</span>':esF?'<span class="tag f">Finalista</span>':""}</div><span class="pt">${adm||fase===2?f1(fase===2?prom(p.id,1):prom(p.id)):""}</span></div>`}).join("")}
+ ${adm?`<div class="btns"><button class="b3" id="rFin" ${fase!==0?"disabled":""}>${fase===0?"Revelar finalistas":"✓ Finalistas revelados"}</button><button class="b1" id="rGan" ${fase!==1?"disabled":""}>${fase===2?"✓ Ganador revelado":"Revelar ganador"}</button></div>
+ <p class="sub" style="margin-top:10px">Cada botón publica el resultado en Rabbit y envía un correo a todo iPartner.${fase===1?" Antes de revelar al ganador, Mario y Manuel califican la sustentación de los finalistas.":""}</p>`:""}`}
+function pinta(){document.getElementById("app").innerHTML={inicio,postular,evaluar,resultados}[vista]();}
+function correo(tipo){const m=document.getElementById("mail");const L=["A","B"].map(c=>`<b>${CAT[c]}</b><ul>${(tipo==="f"?fin(c):[P.filter(p=>p.c===c).sort((a,b)=>prom(b.id,1)-prom(a.id,1))[0].id]).map(id=>`<li>${P.find(p=>p.id===id).n} · ${P.find(p=>p.id===id).por}</li>`).join("")}</ul>`).join("");
+ m.innerHTML=`<div class="mh"><div class="logo" style="justify-content:center;color:#fff">Rabbit <span style="color:#a3a3a3">| iPartner</span></div><b>${tipo==="f"?"¡Ya tenemos finalistas!":"¡Conoce a los ganadores!"}</b><small style="color:#c9c2ea">Concurso de Proyectos 2026</small></div><div class="mb"><p>Hola equipo,</p><p>${tipo==="f"?"Estos son los proyectos que pasan a la final. El 18 de diciembre presentan su sustentación.":"Después de la sustentación, estos son los proyectos ganadores. ¡Felicitaciones!"}</p>${L}<div class="btns"><button class="b3" id="cerrarM">Cerrar vista del correo</button></div><p class="sub" style="margin:10px 0 0">Vista previa del correo que llegaría a todo iPartner.</p></div>`;
+ document.getElementById("velo").classList.add("on")}
+function confeti(){const c=document.getElementById("conf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const ps=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,r:Math.random()*6,col:["#f2741f","#c9a227","#24164f","#7be3a6","#8a5cff"][Math.floor(Math.random()*5)]}));let t=0;(function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;p.x+=Math.sin(t/20+p.r);x.fillStyle=p.col;x.fillRect(p.x,p.y,7,11)});if(t++<220)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-r],[data-go],[data-paso],[data-cat],[data-sel],[data-v],#rFin,#rGan,#cerrarM");if(!t)return;
+ if(t.dataset.r){rol=t.dataset.r;document.querySelectorAll("#rol button").forEach(b=>b.classList.toggle("on",b===t));vista="inicio";sel=null}
+ else if(t.dataset.go){vista=t.dataset.go;sel=null;paso=rol==="part"?2:1}
+ else if(t.dataset.paso){const n=+t.dataset.paso;if(n>4){toast("✓ Postulación enviada. Te avisaremos por correo.");vista="inicio"}else if(n>=1)paso=n}
+ else if(t.dataset.cat)cat=t.dataset.cat;
+ else if(t.dataset.sel!==undefined){sel=+t.dataset.sel||null}
+ else if(t.dataset.v){N[rol][sel][t.dataset.c]=+t.dataset.v}
+ else if(t.id==="rFin"){if(!confirm("¿Revelar finalistas? Se publican en Rabbit y se envía un correo a todo iPartner."))return;fase=1;P.forEach(p=>{if(fin(p.c).includes(p.id)){N.mario[p.id].c4=N.mario[p.id].c4||4;N.manuel[p.id]=N.manuel[p.id]||{};N.manuel[p.id].c4=N.manuel[p.id].c4||4}});toast("📨 Finalistas publicados y correo enviado a todo iPartner");correo("f")}
+ else if(t.id==="rGan"){if(!confirm("¿Revelar ganador? Se publica en Rabbit y se envía un correo a todo iPartner."))return;fase=2;confeti();toast("🏆 Ganadores publicados y correo enviado");correo("g")}
+ else if(t.id==="cerrarM"){document.getElementById("velo").classList.remove("on")}
+ if(vista==="postular"&&rol!=="part"&&!t.dataset.paso&&t.dataset.go)paso=1;
+ pinta()});
+pinta();
+</script></body></html>
