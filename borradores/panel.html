@@ -5116,7 +5116,7 @@ document.addEventListener("click",e=>{const c=e.target.closest(".gp-ccab");if(c)
         let r = null;
         try { const { data } = await window.sb.auth.getSession(); r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + data.session.access_token }, body: JSON.stringify({ accion: "acceso" }) }).then((x) => x.json()); } catch (x) {}
         await cargar();
-        alert(r && r.ok ? (r.fallidos ? `Se enviaron ${r.enviados} correos. ${r.fallidos} no salieron: vuelve a pulsar el botón para reintentar.` : `Listo: se enviaron ${r.enviados} correos.`) : "No se pudieron enviar los correos. Inténtalo de nuevo.");
+        alert(r && r.ok ? (r.fallidos ? `${r.enviados === 1 ? "Se envió 1 correo" : `Se enviaron ${r.enviados} correos`}. ${r.fallidos} no salieron: vuelve a pulsar el botón para reintentar.` : (r.enviados === 1 ? "Listo: se envió 1 correo." : `Listo: se enviaron ${r.enviados} correos.`)) : "No se pudieron enviar los correos. Inténtalo de nuevo.");
       }
     });
   };
