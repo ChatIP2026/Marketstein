@@ -70,10 +70,10 @@ function correoFinalistas(lista) {
 <td style="padding:14px;vertical-align:middle"><div style="font-size:15px;font-weight:700;color:#0a0a0a;line-height:1.3">${esc(f.proyecto)}</div><div style="font-size:13px;color:#737373;margin-top:3px">${quien(f)}</div></td></tr></table></td></tr>`).join("");
   }).join("");
   return marco("Finalistas del Concurso de proyectos 2026", "cc-estrella.png", `   <h1 style="margin:0 0 10px;text-align:center;font-size:26px;line-height:1.25;color:#0a0a0a">¡Ya tenemos finalistas!</h1>
-   <p style="margin:0 auto 26px;max-width:400px;text-align:center;font-size:15px;line-height:1.6;color:#4b5563">Estos son los finalistas del<br><b style="color:#0a0a0a">Concurso de proyectos 2026</b>.</p>
+   <p style="margin:0 auto 26px;max-width:400px;text-align:center;font-size:15px;line-height:1.6;color:#4b5563"><b style="color:#0a0a0a">¡Muchas gracias a todos por participar!</b><br>Cada proyecto nos ayuda a mejorar iPartner. Estos son los finalistas del concurso:</p>
    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${filas}</table>
    <div style="margin-top:18px;padding:16px;border-radius:14px;background:#f5f5f5;text-align:center">
-    <div style="font-size:14px;color:#4b5563;line-height:1.5">Los finalistas presentarán su proyecto en la final.<br>Te avisaremos la fecha.</div>
+    <div style="font-size:14px;color:#4b5563;line-height:1.5">Los finalistas presentarán su proyecto<br>en la final. Te avisaremos la fecha.</div>
    </div>`, "Marketing | iPartner");
 }
 function correoGanador(lista) {
